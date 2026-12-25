@@ -304,7 +304,7 @@ function paint(img,alpha,scale,fx,fy,bright){
  const base=Math.max(W/img.width,H/img.height)*scale;
  const dw=img.width*base,dh=img.height*base;
  let dx=W/2-fx*dw-mx*10,dy=H/2-fy*dh-my*7;
- dx=clamp(dx,W-dw,0);dy=clamp(dy,H-dh,0);
+ dx=dw<=W?(W-dw)/2:clamp(dx,W-dw,0);dy=dh<=H?(H-dh)/2:clamp(dy,H-dh,0);
  ctx.save();ctx.globalAlpha=alpha;
  try{ctx.filter="brightness("+bright+")"}catch(e){}
  ctx.drawImage(img,dx,dy,dw,dh);
@@ -315,15 +315,15 @@ function draw(now){
  else{scrollP=scrollTarget;mx=my=0}
  const p=scrollP;
  ctx.fillStyle="#010208";ctx.fillRect(0,0,W,H);
- /* Stage 1: Milky Way — straight zoom into galactic centre */
- const g=smooth(clamp(p/.5,0,1));
- paint(loaded.galaxy,1-smooth(clamp((p-.34)/.16,0,1)),lerp(1.02,2.9,Math.pow(g,1.25)),.52,.5,1.02);
- /* Stage 2: Solar System — zoom from full system toward Earth side */
- const s=smooth(clamp((p-.34)/.5,0,1));
- paint(loaded.solar,fade(p,.34,.5,.68,.84),lerp(1.0,2.35,Math.pow(s,1.2)),lerp(.58,.8,s),lerp(.52,.5,s),1.0);
- /* Stage 3: Earth + Moon — final approach, gentle zoom to framing */
- const e=smooth(clamp((p-.68)/.32,0,1));
- paint(loaded.earth,smooth(clamp((p-.68)/.16,0,1)),lerp(1.0,1.45,e),.5,.5,1.0);
+ /* Stage 1: Milky Way from far — long, slow gradual zoom (hero to ~55% scroll) */
+ const g=smooth(clamp(p/.58,0,1));
+ paint(loaded.galaxy,1-smooth(clamp((p-.5)/.18,0,1)),lerp(.9,1.8,Math.pow(g,1.15)),.52,.5,1.02);
+ /* Stage 2: Solar System — later cross-fade (~50-68%), moderate zoom */
+ const s=smooth(clamp((p-.5)/.34,0,1));
+ paint(loaded.solar,fade(p,.5,.68,.75,.9),lerp(.95,1.55,Math.pow(s,1.1)),lerp(.58,.72,s),lerp(.52,.5,s),1.0);
+ /* Stage 3: Earth + Moon — farther final framing, gentle approach only */
+ const e=smooth(clamp((p-.75)/.25,0,1));
+ paint(loaded.earth,smooth(clamp((p-.75)/.15,0,1)),lerp(.92,1.08,e),.5,.5,1.0);
  /* gentle readability veil, scene stays real and visible */
  const veil=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.8);
  veil.addColorStop(0,"rgba(2,4,12,.08)");veil.addColorStop(1,"rgba(1,2,8,.38)");
