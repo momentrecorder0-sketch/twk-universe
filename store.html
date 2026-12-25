@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Open World AI App — by TWK Universe</title>
+<meta name="description" content="Open World AI App — Kaushik Sikdar's own app store by TWK Universe. Premium liquid glass, light and trusted.">
+<meta name="theme-color" content="#eaf6ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0ea5e9;--blue-deep:#0284c7;--sky:#38bdf8;--red:#f43f5e;--red-deep:#e11d48;
+--text:#0f2a43;--muted:#5b7a94;--border:rgba(14,165,233,.22);--radius:24px;
+--glass:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 48%,rgba(224,242,254,.55));
+--shadow:0 20px 50px rgba(2,132,199,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);overflow-x:hidden;line-height:1.55;background:#eef8ff;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}img{display:block;max-width:100%}
+::selection{background:var(--sky);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-track{background:#e0f2fe}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sky),var(--red));border-radius:99px}
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+ radial-gradient(1100px 620px at 88% -12%,rgba(56,189,248,.35),transparent 60%),
+ radial-gradient(900px 620px at -12% 28%,rgba(251,113,133,.26),transparent 60%),
+ radial-gradient(800px 560px at 55% 115%,rgba(186,230,253,.65),transparent 60%),
+ linear-gradient(160deg,#ffffff,#eaf6ff 55%,#fff1f2)}
+.orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.orb-blue{width:560px;height:560px;background:#7dd3fc;top:-190px;right:-150px}
+.orb-red{width:460px;height:460px;background:#fda4af;top:34%;left:-220px;animation-delay:-7s}
+.orb-sky{width:400px;height:400px;background:#bae6fd;bottom:-170px;left:40%;animation-delay:-13s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(80px,56px) scale(1.14)}}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(rgba(2,132,199,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(2,132,199,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 0%,#000 28%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 28%,transparent 76%)}
+.glass{position:relative;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+ backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:var(--shadow)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.75),transparent 34%,transparent 68%,rgba(255,255,255,.35))}
+.glass>*{position:relative;z-index:1}
+#swarm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.swarm-cursor{position:absolute;left:0;top:0;will-change:transform;transition:opacity .6s;opacity:0}
+.swarm-cursor svg{display:block;filter:drop-shadow(0 3px 9px rgba(2,132,199,.45))}
+.swarm-label{position:absolute;left:15px;top:13px;padding:2px 10px;border-radius:999px;font:600 11px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap}
+.build-pulse{position:fixed;border:2px solid var(--blue);border-radius:16px;pointer-events:none;z-index:89;animation:pulseRing .85s ease-out forwards}
+@keyframes pulseRing{from{opacity:.95;transform:scale(.965)}to{opacity:0;transform:scale(1.045)}}
+[data-build]{transition:opacity .65s,transform .65s cubic-bezier(.2,.9,.25,1.15)}
+.js-build [data-build]:not(.built){opacity:0;transform:translateY(26px) scale(.975)}
+.topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1220px,calc(100% - 26px));display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;white-space:nowrap}
+.logo-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;color:#fff;background:linear-gradient(135deg,var(--sky),#818cf8 55%,var(--red));box-shadow:0 8px 22px rgba(14,165,233,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.logo small{display:block;font:600 10px 'JetBrains Mono',monospace;letter-spacing:.28em;color:var(--blue-deep)}
+.logo .dot{color:var(--red)}
+.searchbox{flex:1;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid var(--border)}
+.searchbox input{flex:1;background:none;border:0;outline:0;color:var(--text);font:500 .95rem 'Inter',sans-serif;min-width:0}
+.searchbox input::placeholder{color:var(--muted)}
+.nav-links{display:flex;gap:18px;font-weight:700;font-size:.94rem}
+.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--blue-deep)}
+.pill-btn{background:linear-gradient(120deg,var(--blue),var(--red));color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;box-shadow:0 8px 22px rgba(244,63,94,.28),inset 0 1px 0 rgba(255,255,255,.6);white-space:nowrap;transition:transform .2s}
+.pill-btn:hover{transform:scale(1.05)}
+.pill-btn.light{background:rgba(255,255,255,.8);color:var(--blue-deep);border:1px solid var(--border);box-shadow:none}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--sky);flex:none}
+main{width:min(1220px,calc(100% - 38px));margin:0 auto;padding-bottom:30px}
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-title{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em}
+.sec-title::after{content:"";display:block;width:88px;height:5px;border-radius:99px;margin-top:11px;background:linear-gradient(90deg,var(--sky),var(--red))}
+.sec-sub{color:var(--muted)}
+.hero{padding:138px 0 10px}
+.kicker{font:600 .82rem 'JetBrains Mono',monospace;letter-spacing:.5em;color:var(--blue-deep);text-transform:uppercase}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5.4rem);font-weight:900;line-height:1.02;letter-spacing:-.03em;margin:14px 0 6px}
+.grad{background:linear-gradient(95deg,var(--blue-deep),var(--sky) 42%,#818cf8 70%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.18rem);max-width:700px}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.stat{padding:14px 20px;border-radius:18px;min-width:132px}
+.stat b{font-size:1.45rem;display:block;background:linear-gradient(90deg,var(--blue-deep),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.84rem;font-weight:700}
+/* slider */
+.slider{margin-top:34px;overflow:hidden;border-radius:30px}
+.slides{display:flex;transition:transform .65s cubic-bezier(.25,.9,.3,1)}
+.slide{flex:0 0 100%;padding:38px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;min-height:340px}
+.slide::after{content:"";position:absolute;inset:auto -90px -150px auto;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(251,113,133,.4),rgba(56,189,248,.25) 55%,transparent 72%)}
+.feat-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font:700 .74rem 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--blue-deep);background:rgba(255,255,255,.75);border:1px solid var(--border)}
+.badge-real{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font:700 .66rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:#fff;background:linear-gradient(90deg,var(--blue-deep),var(--red));vertical-align:middle;white-space:nowrap}
+.slide h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.02em;margin:14px 0 8px;line-height:1.05}
+.slide p{color:var(--muted);max-width:560px}
+.feat-meta{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 22px;font-weight:700;font-size:.92rem}
+.feat-meta span{color:var(--muted)}.feat-meta b{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:.98rem;color:#fff;background:linear-gradient(120deg,var(--blue-deep),var(--sky) 48%,var(--red));box-shadow:0 12px 30px rgba(14,165,233,.32),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.ghost{background:rgba(255,255,255,.78);color:var(--blue-deep);border:1px solid var(--border);box-shadow:none}
+.btn.small{padding:9px 18px;font-size:.88rem}
+.btn.icon-btn{padding:9px 13px}
+.btn.installed{background:linear-gradient(120deg,#0284c7,#22d3ee)}
+.btn:disabled{opacity:.75;cursor:wait;transform:none}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.feat-phone{justify-self:center;width:min(240px,72vw);aspect-ratio:9/18.5;border-radius:38px;padding:14px;transform:rotate(4deg);background:rgba(255,255,255,.55);border:1px solid var(--border);backdrop-filter:blur(20px);box-shadow:0 34px 70px rgba(2,132,199,.25)}
+.feat-screen{height:100%;border-radius:28px;padding:20px 16px;display:flex;flex-direction:column;gap:11px;color:#fff}
+.feat-screen .bigicon{font-size:64px;text-align:center;margin:auto 0 0}
+.feat-screen .sname{font-weight:900;text-align:center;font-size:1.15rem;margin-bottom:auto}
+.feat-screen .bubble{padding:10px 13px;border-radius:16px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.45)}
+.slider-nav{position:absolute;z-index:5;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.85);color:var(--blue-deep);font-size:18px;font-weight:900}
+.dots{display:flex;gap:8px}.dotb{width:10px;height:10px;border-radius:99px;border:0;background:rgba(2,132,199,.28);transition:all .3s;padding:0}
+.dotb.active{width:30px;background:linear-gradient(90deg,var(--sky),var(--red))}
+.chips{display:flex;gap:11px;flex-wrap:wrap}
+.chip{padding:10px 19px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-weight:700;background:rgba(255,255,255,.68);backdrop-filter:blur(16px);transition:all .22s}
+.chip:hover{color:var(--blue-deep);transform:translateY(-2px)}
+.chip.active{color:#fff;background:linear-gradient(120deg,var(--blue-deep),var(--red));border-color:transparent}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.toolbar label{color:var(--muted);font-weight:700;font-size:.9rem}
+.toolbar select{background:rgba(255,255,255,.9);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 15px;font:600 .9rem 'Inter',sans-serif;outline:0}
+.result-count{color:var(--muted);font-size:.9rem;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:19px;margin-top:26px}
+.app-card{padding:21px;cursor:pointer;transition:transform .28s,box-shadow .28s}
+.app-card:hover{transform:translateY(-6px);box-shadow:0 30px 65px rgba(2,132,199,.22),0 0 0 1px rgba(56,189,248,.4)}
+.app-top{display:flex;gap:15px;align-items:flex-start}
+.app-icon{width:66px;height:66px;border-radius:19px;flex:none;display:grid;place-items:center;font-size:31px;color:#fff;overflow:hidden;box-shadow:0 13px 30px rgba(2,132,199,.28),inset 0 1px 0 rgba(255,255,255,.65)}
+.app-icon img{width:100%;height:100%;object-fit:cover}
+.app-card h3{font-size:1.13rem;font-weight:800;line-height:1.25}
+.dev{color:var(--blue-deep);font-size:.84rem;font-weight:700}
+.cat{color:var(--muted);font-size:.82rem;font-weight:600}
+.badge-row{margin-top:7px;min-height:22px}
+.app-desc{color:var(--muted);font-size:.92rem;margin:12px 0 15px;min-height:66px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.app-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stars{color:#f59e0b;font-size:.9rem;letter-spacing:1px}.rate{font-weight:800}
+.size{color:var(--muted);font-size:.84rem;font-weight:600}
+.app-foot .spacer{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:52px 22px;color:var(--muted)}
+.empty b{color:var(--text);font-size:1.2rem;display:block;margin-bottom:6px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.chart-card{padding:24px}.chart-card h3{font-size:1.25rem;font-weight:900;margin-bottom:16px}
+.rank-row{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:16px;cursor:pointer}
+.rank-row:hover{background:rgba(255,255,255,.65)}
+.rank-num{font-size:1.55rem;font-weight:900;width:34px;text-align:center;flex:none;background:linear-gradient(180deg,var(--blue-deep),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank-row .app-icon{width:50px;height:50px;border-radius:15px;font-size:24px}
+.rank-row .rinfo{min-width:0;flex:1}.rank-row h4{font-size:.99rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-row p{color:var(--muted);font-size:.82rem;font-weight:600}
+.modal-back{position:fixed;inset:0;z-index:80;background:rgba(224,242,254,.62);backdrop-filter:blur(10px);display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}
+.modal{width:min(860px,100%);max-height:92svh;overflow:auto;padding:30px;border-radius:30px;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.modal.small-modal{width:min(520px,100%)}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.9);color:var(--blue-deep);font-size:17px;z-index:3}
+.modal-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.modal-head .app-icon{width:92px;height:92px;border-radius:26px;font-size:44px}
+.modal-head h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900}
+.meta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.meta{padding:12px 18px;border-radius:16px;text-align:center;min-width:104px}
+.meta b{display:block}.meta span{color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase}
+.shots{display:flex;gap:15px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.shot{flex:0 0 168px;aspect-ratio:9/17;border-radius:24px;padding:17px;scroll-snap-align:start;display:flex;flex-direction:column;gap:9px;border:1px solid var(--border);overflow:hidden;color:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.shot i{display:block;height:11px;border-radius:99px;background:rgba(255,255,255,.65)}
+.shot i.short{width:58%}.shot i.mid{width:78%}
+.shot .big{font-size:36px;margin:auto;text-align:center}
+.shot p{font-weight:800;font-size:.86rem;text-align:center}
+.modal h3.sub{font-size:1.15rem;font-weight:900;margin:20px 0 9px}
+.modal .desc{color:var(--muted)}
+.feat-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;color:var(--muted)}
+.feat-list li::before{content:"✦ ";color:var(--blue);font-weight:900}
+.progress{height:11px;border-radius:99px;background:rgba(2,132,199,.14);overflow:hidden;margin-top:16px;display:none}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--red));transition:width .18s}
+.install-note{color:var(--muted);font-size:.86rem;font-weight:600}
+footer{margin:76px 0 26px;padding:32px;display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer p{color:var(--muted);font-size:.92rem}
+.foot-links{display:flex;gap:18px;font-weight:700;flex-wrap:wrap}
+.foot-links a{color:var(--muted)}.foot-links a:hover{color:var(--blue-deep)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:120;padding:14px 24px;border-radius:999px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--blue-deep),var(--red));box-shadow:0 18px 45px rgba(2,132,199,.35);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+/* admin / edit */
+#editFab{position:fixed;left:18px;bottom:18px;z-index:70;opacity:.92}
+#adminBar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140px);z-index:75;display:flex;gap:9px;flex-wrap:wrap;justify-content:center;align-items:center;padding:12px 16px;border-radius:22px;max-width:calc(100vw - 24px);transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}
+#adminBar.show{transform:translate(-50%,0)}
+#adminBar .hint{width:100%;text-align:center;font-size:.84rem;font-weight:700;color:var(--blue-deep)}
+body.editing [data-edit],body.editing [data-appfield]{outline:2px dashed rgba(14,165,233,.65);outline-offset:3px;border-radius:6px;cursor:text}
+body.editing [data-edit]:hover,body.editing [data-appfield]:hover{outline-color:var(--red)}
+body.editing .app-card{cursor:default}
+.edit-app-btn{position:absolute;top:12px;right:12px;z-index:4;display:none}
+body.editing .edit-app-btn{display:inline-flex}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:.82rem;font-weight:800;color:var(--blue-deep);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.92);color:var(--text);font:500 .95rem 'Inter',sans-serif;outline:0}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+.toggle-row{display:flex;gap:18px;flex-wrap:wrap}
+.toggle-row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.92rem;cursor:pointer}
+.toggle-row input{width:20px;height:20px;accent-color:var(--blue-deep)}
+.thumb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.thumb-row img{width:54px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+.thumb-row img.logo-thumb{width:64px;height:64px;border-radius:16px}
+.steps{margin:14px 0 0 20px;color:var(--muted);display:grid;gap:9px}
+.steps b{color:var(--text)}
+.pw-error{color:var(--red-deep);font-weight:800;min-height:24px;margin-top:8px}
+@media(max-width:920px){.nav-links{display:none}.slide{grid-template-columns:1fr;padding:28px 24px 76px}.charts{grid-template-columns:1fr}.feat-list{grid-template-columns:1fr}}
+@media(max-width:620px){main{width:calc(100% - 26px)}.topbar{gap:9px;padding:9px 12px}.logo span.name{display:none}.searchbox{max-width:none}.pill-btn{padding:8px 12px;font-size:.82rem}.hero{padding-top:122px}.grid{grid-template-columns:1fr}.app-desc{min-height:0}.modal{padding:22px}section{padding-top:50px}.form-grid{grid-template-columns:1fr}#editFab{bottom:14px;left:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-blue"></div><div class="orb orb-red"></div><div class="orb orb-sky"></div><div class="grid-overlay"></div></div>
+<div id="swarm" aria-hidden="true"></div>
+
+<header class="topbar glass">
+  <a class="logo" href="#top"><span class="logo-icon">🌐</span><span class="name"><span data-edit="storeShort">Open World</span><span class="dot">.</span><small data-edit="storeSub">AI APP STORE</small></span></a>
+  <label class="searchbox"><span>🔍</span><input id="searchInput" type="search" placeholder="Search apps, AI tools…" aria-label="Search apps"></label>
+  <nav class="nav-links"><a href="#discover" data-nav="All">Discover</a><a href="#apps" data-nav="Apps">Apps</a><a href="#apps" data-nav="AI">AI Tools</a><a href="#charts" data-nav="Charts">Charts</a></nav>
+  <button class="pill-btn light" id="replayBtn" type="button">↻ Intro</button>
+  <img class="avatar" src="data:image/jpeg;base64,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" alt="Kaushik Sikdar">
+</header>
+
+<main id="top">
+  <div class="hero" id="discover">
+    <p class="kicker" data-build data-edit="kicker">by TWK Universe</p>
+    <h1 data-build><span data-edit="title1">Open World</span><br><span class="grad" data-edit="title2">AI App</span></h1>
+    <p class="lead" data-build data-edit="lead">Kaushik Sikdar's own app store — premium liquid glass, light, positive and trusted. Every TWK Universe app in one open world: messaging, trading, AI tools and everyday utilities, built in Basirhat for everyone.</p>
+    <div class="hero-stats">
+      <div class="stat glass" data-build><b id="statApps">13</b><span data-edit="stat1">Apps in store</span></div>
+      <div class="stat glass" data-build><b id="statOriginals">5</b><span data-edit="stat2">TWK originals</span></div>
+      <div class="stat glass" data-build><b id="statRating">4.7★</b><span data-edit="stat3">Average rating</span></div>
+      <div class="stat glass" data-build><b>100%</b><span data-edit="stat4">Liquid glass</span></div>
+    </div>
+    <div class="slider glass" id="slider" data-build aria-label="Recommended apps">
+      <div class="slides" id="slides"></div>
+      <div class="slider-nav">
+        <button class="arrow" id="slidePrev" type="button" aria-label="Previous app">‹</button>
+        <div class="dots" id="slideDots"></div>
+        <button class="arrow" id="slideNext" type="button" aria-label="Next app">›</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="sec-head" data-build><div><h2 class="sec-title" data-edit="appsTitle">Explore Apps</h2><p class="sec-sub" data-edit="appsSub">Tap a category, search by name, or sort the store your way.</p></div></div>
+    <div class="chips" id="chips" data-build></div>
+    <div class="toolbar" data-build>
+      <label for="sortSelect">Sort by</label>
+      <select id="sortSelect"><option value="featured">Featured</option><option value="rating">Top rated</option><option value="downloads">Most downloaded</option><option value="name">Name A–Z</option><option value="size">Smallest size</option></select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="grid" id="appGrid"></div>
+  </section>
+
+  <section id="charts">
+    <div class="sec-head" data-build><div><h2 class="sec-title" data-edit="chartsTitle">Top Charts</h2><p class="sec-sub" data-edit="chartsSub">What the Open World is installing right now.</p></div></div>
+    <div class="charts">
+      <div class="chart-card glass" data-build><h3 data-edit="topFreeTitle">🏆 Top Free</h3><div id="topFree"></div></div>
+      <div class="chart-card glass" data-build><h3 data-edit="trendingTitle">🔥 Trending Now</h3><div id="trending"></div></div>
+    </div>
+  </section>
+
+  <footer class="glass" data-build>
+    <div>
+      <div class="logo"><span class="logo-icon">🌐</span><span><span data-edit="storeShort">Open World</span><span class="dot">.</span><small data-edit="storeSub">AI APP STORE</small></span></div>
+      <p style="margin-top:10px" data-edit="footerLine">by TWK Universe · Kaushik Sikdar · Paikpara, Basirhat, North 24 Parganas, West Bengal</p>
+      <p data-edit="footerNote">Demo storefront — install buttons simulate installation inside this page. Add any website app to your home screen, no installation needed.</p>
+    </div>
+    <nav class="foot-links"><a href="#discover">Discover</a><a href="#apps">Apps</a><a href="#charts">Charts</a>
+      <a href="https://www.instagram.com/tradewith_kaushik" target="_blank" rel="noopener">Instagram</a><a href="tel:+916296610276">Call</a></nav>
+  </footer>
+</main>
+
+<button class="pill-btn" id="editFab" type="button">✏️ Admin Edit</button>
+<div id="adminBar" class="glass" aria-label="Admin toolbar">
+  <div class="hint">🔐 Admin Edit Mode ON — যেকোনো লেখায় click করে বদলাও · edits auto-save in this browser</div>
+  <button class="pill-btn" id="addAppBtn" type="button">➕ Add New App</button>
+  <button class="pill-btn" id="downloadBtn" type="button">💾 Save / Download Website</button>
+  <button class="pill-btn light" id="resetBtn" type="button">↺ Reset</button>
+  <button class="pill-btn light" id="doneBtn" type="button">✓ Done</button>
+</div>
+
+<!-- password modal -->
+<div class="modal-back" id="pwBack" role="dialog" aria-modal="true">
+  <article class="modal small-modal glass">
+    <button class="modal-close" data-close="pwBack" type="button">✕</button>
+    <h2 style="font-size:1.6rem;font-weight:900">🔐 Admin Access</h2>
+    <p class="desc" style="color:var(--muted);margin-top:8px">Edit করতে admin password দাও। Password ছাড়া কেউ website বদলাতে পারবে না।</p>
+    <form id="pwForm" class="form-grid">
+      <div class="field full"><label for="pwInput">Admin Password</label>
+      <input id="pwInput" type="password" autocomplete="current-password" placeholder="••••••••••••"></div>
+      <div class="full"><div class="pw-error" id="pwError"></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Unlock Edit Mode</button></div>
+    </form>
+  </article>
+</div>
+
+<!-- app detail modal -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <article class="modal glass">
+    <button class="modal-close" id="modalClose" type="button">✕</button>
+    <div class="modal-head"><div class="app-icon" id="modalIcon">📱</div>
+      <div><h2 id="modalName">App</h2><p class="dev" id="modalDev"></p><p class="cat" id="modalCat"></p><div class="badge-row" id="modalBadge"></div></div>
+    </div>
+    <div class="meta-row" id="modalMeta"></div>
+    <div class="btn-row" id="modalActions"></div>
+    <p class="install-note" id="modalNote" style="margin-top:10px"></p>
+    <div class="progress" id="modalProgress"><i></i></div>
+    <h3 class="sub">Preview</h3><div class="shots" id="modalShots"></div>
+    <h3 class="sub">About this app</h3><p class="desc" id="modalDesc"></p>
+    <h3 class="sub">Features</h3><ul class="feat-list" id="modalFeatures"></ul>
+  </article>
+</div>
+
+<!-- add to home screen modal -->
+<div class="modal-back" id="homeBack" role="dialog" aria-modal="true">
+  <article class="modal small-modal glass">
+    <button class="modal-close" data-close="homeBack" type="button">✕</button>
+    <h2 style="font-size:1.55rem;font-weight:900">📲 Add to Home Screen</h2>
+    <p style="color:var(--muted);margin-top:8px" id="homeIntro">App install না করেই website-টাকে phone-এর home screen-এ app-এর মতো icon হিসেবে save করা যায়।</p>
+    <h3 class="sub">🤖 Android · Chrome</h3>
+    <ol class="steps"><li>আগে <b>Visit Website</b> চেপে app-এর website-টা খোলো</li><li>উপরে ডানদিকে <b>⋮</b> (three dots) menu চাপো</li><li><b>“Add to Home screen”</b> অথবা <b>“Install app”</b> বেছে নাও</li><li><b>Add / Install</b> চাপলেই home screen-এ icon এসে যাবে 🎉</li></ol>
+    <h3 class="sub">🍎 iPhone · Safari</h3>
+    <ol class="steps"><li>আগে <b>Visit Website</b> চেপে app-এর website-টা Safari-তে খোলো</li><li>নিচে <b>Share</b> button (⬆️ box) চাপো</li><li><b>“Add to Home Screen”</b> বেছে নাও</li><li><b>Add</b> চাপলেই home screen-এ icon এসে যাবে 🎉</li></ol>
+    <div class="btn-row" style="margin-top:20px"><button class="btn" id="homeVisitBtn" type="button">🌐 Visit Website First</button>
+    <button class="btn ghost" data-close="homeBack" type="button">বুঝেছি ✓</button></div>
+  </article>
+</div>
+
+<!-- add / edit app modal -->
+<div class="modal-back" id="appFormBack" role="dialog" aria-modal="true">
+  <article class="modal glass">
+    <button class="modal-close" data-close="appFormBack" type="button">✕</button>
+    <h2 style="font-size:1.7rem;font-weight:900" id="appFormTitle">➕ Add New App</h2>
+    <form id="appForm" class="form-grid">
+      <div class="field"><label>App Name *</label><input name="name" required placeholder="e.g. My New App"></div>
+      <div class="field"><label>Developer</label><input name="developer" placeholder="TWK Universe"></div>
+      <div class="field"><label>Category</label><select name="cat"><option>AI</option><option>Messaging</option><option>Trading</option><option>Productivity</option><option>Photo &amp; Video</option><option>Utilities</option></select></div>
+      <div class="field"><label>Icon Emoji (logo না দিলে)</label><input name="icon" maxlength="4" placeholder="📱"></div>
+      <div class="field full"><label>Description</label><textarea name="desc" placeholder="App-টা কী করে, কার জন্য…"></textarea></div>
+      <div class="field full"><label>Features (প্রতি লাইনে একটা)</label><textarea name="features" placeholder="Feature 1&#10;Feature 2"></textarea></div>
+      <div class="field"><label>Size (MB)</label><input name="size" type="number" min="0" step="0.1" placeholder="10"></div>
+      <div class="field"><label>Version</label><input name="version" placeholder="1.0.0"></div>
+      <div class="field"><label>Rating (0–5)</label><input name="rating" type="number" min="0" max="5" step="0.1" placeholder="4.8"></div>
+      <div class="field"><label>Reviews</label><input name="reviews" placeholder="1.2K"></div>
+      <div class="field"><label>Downloads (সংখ্যা)</label><input name="downloads" type="number" min="0" placeholder="10000"></div>
+      <div class="field"><label>Price</label><input name="price" placeholder="Free"></div>
+      <div class="field"><label>Website URL (Visit Website)</label><input name="url" type="url" placeholder="https://…"></div>
+      <div class="field"><label>Install URL (থাকলে)</label><input name="installUrl" type="url" placeholder="https://…"></div>
+      <div class="field"><label>Colour Theme</label><select name="grad">
+        <option value="linear-gradient(135deg,#0284c7,#38bdf8 55%,#f43f5e)">Sky Blue + Red</option>
+        <option value="linear-gradient(135deg,#38bdf8,#818cf8)">Sky + Violet</option>
+        <option value="linear-gradient(135deg,#f43f5e,#fb923c)">Red + Orange</option>
+        <option value="linear-gradient(135deg,#0ea5e9,#22d3ee)">Ocean Blue</option>
+        <option value="linear-gradient(135deg,#a855f7,#ec4899)">Purple + Pink</option>
+        <option value="linear-gradient(135deg,#f59e0b,#f43f5e)">Golden + Red</option></select></div>
+      <div class="field"><label>App Logo Image</label><input name="logoFile" type="file" accept="image/*"><div class="thumb-row" id="logoThumb"></div></div>
+      <div class="field full"><label>Screenshots (একাধিক ছবি)</label><input name="shotFiles" type="file" accept="image/*" multiple><div class="thumb-row" id="shotThumbs"></div></div>
+      <div class="field full toggle-row">
+        <label><input type="checkbox" name="real"> ✔ TWK Universe Verified / Original tag</label>
+        <label><input type="checkbox" name="featured"> ⭐ Recommended (hero slider-এ দেখাবে)</label>
+      </div>
+      <div class="full btn-row" style="margin-top:4px">
+        <button class="btn" type="submit">💾 Save App</button>
+        <button class="btn ghost" type="button" data-close="appFormBack">Cancel</button>
+        <button class="btn ghost" type="button" id="deleteAppBtn" style="color:var(--red-deep);display:none">🗑️ Delete App</button>
+      </div>
+    </form>
+  </article>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ============================================================
+   Open World AI App — by TWK Universe
+   Admin edit is password-gated in the page (demo-level only:
+   a client-side password can be read from source; real public
+   launch needs a backend login). App/site data below is the
+   default; admin edits save to localStorage and can be baked
+   into a downloaded single-file HTML.
+   ============================================================ */
+const ADMIN_PASSWORD = "OPENWORLD@2027";
+const DEFAULT_SITE = {storeShort:"Open World",storeSub:"AI APP STORE",kicker:"by TWK Universe",
+ title1:"Open World",title2:"AI App",
+ lead:"Kaushik Sikdar's own app store — premium liquid glass, light, positive and trusted. Every TWK Universe app in one open world: messaging, trading, AI tools and everyday utilities, built in Basirhat for everyone.",
+ stat1:"Apps in store",stat2:"TWK originals",stat3:"Average rating",stat4:"Liquid glass",
+ appsTitle:"Explore Apps",appsSub:"Tap a category, search by name, or sort the store your way.",
+ chartsTitle:"Top Charts",chartsSub:"What the Open World is installing right now.",
+ topFreeTitle:"🏆 Top Free",trendingTitle:"🔥 Trending Now",
+ footerLine:"by TWK Universe · Kaushik Sikdar · Paikpara, Basirhat, North 24 Parganas, West Bengal",
+ footerNote:"Demo storefront — install buttons simulate installation inside this page. Add any website app to your home screen, no installation needed."};
+const DEFAULT_APPS = [
+ {id:"call-bharat",name:"Call Bharat",developer:"TWK Universe",icon:"📞",logo:"",shots:[],grad:"linear-gradient(135deg,#0284c7,#38bdf8 55%,#f43f5e)",cat:"Messaging",rating:4.8,reviews:"12.4K",size:18,downloads:98200,version:"1.0.0",price:"Free",real:true,featured:true,url:"https://call-bharat.onrender.com",installUrl:"",
+  desc:"India's own messaging world by TWK Universe. Chat, audio and video call, and share your screen — only with people who follow each other back. Every profile carries a beautiful 3×3 grid of 9 posts, and verified creators can earn a blue or golden tick through the official Help Desk.",
+  features:["1-to-1 chat, photo, file & voice notes","Audio + video calls with screen sharing","Mutual-follow privacy rule","9-post public profile grid","Blue & golden verified ticks","Official Help Desk in every chat list"]},
+ {id:"forget-birthday",name:"Forget Birthday",developer:"TWK Universe",icon:"🎂",logo:"",shots:[],grad:"linear-gradient(135deg,#f43f5e,#f59e0b 60%,#38bdf8)",cat:"Productivity",rating:4.9,reviews:"8.1K",size:9,downloads:76400,version:"1.0.0",price:"Free",real:true,featured:true,url:"",installUrl:"",
+  desc:"Never forget a birthday again. Add a name, date, relationship and a good photo — Forget Birthday reminds you a day before, writes a wish in the right tone for parents, friends or your partner in Bengali, English or Hindi, and builds a beautiful shareable birthday card. Runs fully offline on your phone.",
+  features:["Reminder a day before, fully offline","Relationship-based wishes in 3 languages","Photo birthday card for WhatsApp & story","Small celebration plan suggestions","No account, no internet needed","Your data never leaves your phone"]},
+ {id:"twk-trading",name:"TWK Trading",developer:"TWK Universe",icon:"📈",logo:"",shots:[],grad:"linear-gradient(135deg,#0ea5e9,#1d4ed8 55%,#e11d48)",cat:"Trading",rating:4.7,reviews:"21.6K",size:24,downloads:154800,version:"2.1.0",price:"Free",real:true,featured:true,url:"",installUrl:"",
+  desc:"The AI trading website and community of TWK Universe — crypto, gold and options in one liquid-glass dashboard. Market scanners, order-block zones, a trading community with messaging, calls and screen sharing, plus paid-file sharing between members. Trade safely, logically, and learn together.",
+  features:["Crypto, gold & options dashboard","Scanner with order-block zones","Trading community + messaging","Video calls with screen sharing","Paid-file marketplace","Risk-first learning tools"]},
+ {id:"volume-mixer",name:"Volume Mixer",developer:"TWK Universe",icon:"🎚️",logo:"",shots:[],grad:"linear-gradient(135deg,#38bdf8,#818cf8 60%,#f43f5e)",cat:"Utilities",rating:4.6,reviews:"5.3K",size:6,downloads:43100,version:"0.9.0",price:"Free",real:true,featured:true,url:"",installUrl:"",
+  desc:"Per-app volume control for Android. Watching YouTube while music plays in the background, or on a WhatsApp call while reels run? Tap the floating glass bubble, slide each app's volume separately, and tap outside to hide. Your levels are remembered for every app.",
+  features:["Separate volume slider per app","Floating liquid-glass panel","Remembered levels per app","Call Focus / Movie / Music presets","Speaker, earpiece & Bluetooth output","No root needed"]},
+ {id:"kaushik-portfolio",name:"Kaushik Portfolio",developer:"TWK Universe",icon:"💼",logo:"",shots:[],grad:"linear-gradient(135deg,#38bdf8,#0ea5e9 45%,#f43f5e)",cat:"Productivity",rating:4.9,reviews:"3.2K",size:4,downloads:28900,version:"1.0.0",price:"Free",real:true,featured:true,url:"",installUrl:"",
+  desc:"The official portfolio of Kaushik Sikdar — trader, cinematographer, photographer and AI developer from Basirhat, West Bengal. Watch a swarm of cursors build the page live, explore flagship TWK Universe projects, and contact Kaushik in one tap.",
+  features:["Swarm-cursor build animation","Flagship TWK Universe projects","Services: trading, film, photo, AI","One-tap call & WhatsApp","Sky blue + red liquid glass","Fully editable in-page"]},
+ {id:"ai-chat",name:"AI Chat Assistant",developer:"TWK Universe",icon:"🤖",logo:"",shots:[],grad:"linear-gradient(135deg,#818cf8,#38bdf8)",cat:"AI",rating:4.8,reviews:"96K",size:32,downloads:890000,version:"3.4.1",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Your everyday AI companion for writing, study, coding help and ideas — in Bengali, English and Hindi. Ask anything, get clear answers, and save your best chats.",
+  features:["Bengali, English & Hindi chat","Writing & study help","Code explanations","Voice input","Saved chat history"]},
+ {id:"photo-editor",name:"Photo Editor Pro",developer:"TWK Universe",icon:"🖼️",logo:"",shots:[],grad:"linear-gradient(135deg,#ec4899,#f43f5e)",cat:"Photo & Video",rating:4.6,reviews:"54K",size:48,downloads:620000,version:"5.2.0",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Wedding-grade photo editing in your pocket — sky replacement, portrait glow, film filters and one-tap colour grading trusted by photographers.",
+  features:["One-tap colour grading","Portrait glow & skin tone","Sky replacement","RAW support","Batch export"]},
+ {id:"video-editor",name:"Video Editor",developer:"TWK Universe",icon:"🎬",logo:"",shots:[],grad:"linear-gradient(135deg,#e11d48,#7c3aed)",cat:"Photo & Video",rating:4.7,reviews:"71K",size:86,downloads:540000,version:"4.0.3",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Cut reels and wedding films with multi-track timelines, beat-synced transitions, captions and 4K export — no watermark, ever.",
+  features:["Multi-track timeline","Auto captions","Beat-synced cuts","4K export, no watermark","Reel templates"]},
+ {id:"music-player",name:"Music Player",developer:"TWK Universe",icon:"🎵",logo:"",shots:[],grad:"linear-gradient(135deg,#f59e0b,#f43f5e)",cat:"Utilities",rating:4.5,reviews:"38K",size:14,downloads:410000,version:"2.8.0",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"A glassy offline music player with a 10-band equalizer, lyrics, sleep timer and beautiful album-art themes.",
+  features:["10-band equalizer","Offline playback","Lyrics view","Sleep timer","Glass themes"]},
+ {id:"weather",name:"Weather",developer:"TWK Universe",icon:"🌦️",logo:"",shots:[],grad:"linear-gradient(135deg,#38bdf8,#2563eb)",cat:"Utilities",rating:4.6,reviews:"29K",size:11,downloads:365000,version:"3.1.2",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Hourly and 14-day forecasts for Basirhat and everywhere — rain alerts, AQI, sunrise and sunset in a calm liquid-glass design.",
+  features:["Hourly + 14-day forecast","Rain & storm alerts","AQI and UV index","Sunrise / sunset","Home-screen widget"]},
+ {id:"notes",name:"Notes",developer:"TWK Universe",icon:"📝",logo:"",shots:[],grad:"linear-gradient(135deg,#fbbf24,#f97316)",cat:"Productivity",rating:4.7,reviews:"44K",size:8,downloads:498000,version:"2.5.0",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Fast, beautiful notes with folders, checklists, voice notes and offline sync. Your thoughts, organised in glass.",
+  features:["Folders & checklists","Voice notes","Offline first","Pin important notes","Light glass theme"]},
+ {id:"fitness",name:"Fitness Tracker",developer:"TWK Universe",icon:"🏃",logo:"",shots:[],grad:"linear-gradient(135deg,#22d3ee,#0284c7)",cat:"Utilities",rating:4.5,reviews:"26K",size:21,downloads:298000,version:"1.9.4",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Steps, workouts, sleep and water — simple daily rings and gentle reminders to keep your routine on track.",
+  features:["Step & workout tracking","Sleep summary","Water reminders","Daily activity rings","Weekly report"]},
+ {id:"file-manager",name:"File Manager",developer:"TWK Universe",icon:"🗂️",logo:"",shots:[],grad:"linear-gradient(135deg,#94a3b8,#38bdf8)",cat:"Utilities",rating:4.4,reviews:"33K",size:13,downloads:352000,version:"3.0.1",price:"Free",real:false,featured:false,url:"",installUrl:"",
+  desc:"Browse, clean and share files with a transparent glass interface — duplicate finder, large-file cleaner and secure vault.",
+  features:["Duplicate finder","Large-file cleaner","Secure vault","Fast search","Share anywhere"]}
+];
+const CATEGORIES=["All","AI","Messaging","Trading","Productivity","Photo & Video","Utilities"];
+const AGENTS=[["Store","#0284c7"],["Glass","#0ea5e9"],["Apps","#e11d48"],["AI","#6366f1"],["Design","#f43f5e"],["Build","#0284c7"],["TWK","#e11d48"],["Open","#2563eb"]];
+const LS_KEY="owai-store-v2";
+let SITE=JSON.parse(JSON.stringify(DEFAULT_SITE));
+let APPS=JSON.parse(JSON.stringify(DEFAULT_APPS));
+try{
+  const baked=window.__OWAI_OVERRIDES__;
+  const saved=JSON.parse(localStorage.getItem(LS_KEY)||"null");
+  const src=saved||baked;
+  if(src){ if(src.site) SITE=Object.assign(SITE,src.site); if(Array.isArray(src.apps)&&src.apps.length) APPS=src.apps; }
+}catch(e){}
+function persist(){ try{localStorage.setItem(LS_KEY,JSON.stringify({site:SITE,apps:APPS}));}catch(e){toast("⚠️ Storage full — Download করে file রাখো");} }
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let activeCat="All",query="",sortBy="featured",currentApp=null,editing=false,slideIdx=0,slideTimer=null,deferredPrompt=null;
+let installed={}; try{installed=JSON.parse(localStorage.getItem("owai-installed")||"{}");}catch(e){}
+const saveInstalled=()=>{try{localStorage.setItem("owai-installed",JSON.stringify(installed));}catch(e){}};
+const fmtDL=n=>n>=100000?(n/100000).toFixed(1).replace(/\.0$/,"")+"L+":n>=1000?Math.round(n/1000)+"K+":n+"+";
+const stars=r=>"★★★★★".slice(0,Math.round(r))+"☆☆☆☆☆".slice(0,5-Math.round(r));
+let toastTimer;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800);}
+function applySite(){document.querySelectorAll("[data-edit]").forEach(el=>{const k=el.dataset.edit;if(SITE[k]!=null&&document.activeElement!==el)el.textContent=SITE[k];});
+ document.title=SITE.title1+" "+SITE.title2+" — by TWK Universe";}
+function iconHTML(app){return app.logo?`<img src="${app.logo}" alt="${esc(app.name)} logo">`:esc(app.icon||"📱");}
+function badgeHTML(app){return app.real?'<span class="badge-real">✔ TWK ORIGINAL</span>':"";}
+function actionBtns(app,small){
+ const done=!!installed[app.id];
+ return `<button class="btn ${small?"small":""} ${done?"installed":""}" type="button" data-install="${app.id}">${done?"▶ Open":"⬇ Install Free"}</button>
+ <button class="btn ghost ${small?"small":""}" type="button" data-visit="${app.id}" title="Visit Website">🌐${small?"":" Visit Website"}</button>
+ <button class="btn ghost ${small?"small icon-btn":""}" type="button" data-home="${app.id}" title="Add to Home Screen">📲${small?"":" Add to Home Screen"}</button>`;
+}
+function featuredApps(){const f=APPS.filter(a=>a.featured);return f.length?f:APPS.slice(0,5);}
+function renderSlider(){
+ const list=featuredApps(); if(slideIdx>=list.length)slideIdx=0;
+ $("#slides").innerHTML=list.map(app=>`<article class="slide">
+   <div><span class="feat-tag">⭐ RECOMMENDED</span> ${badgeHTML(app)}
+   <h2>${esc(app.name)}</h2><p>${esc(app.desc)}</p>
+   <div class="feat-meta"><span>Rating <b>${app.rating} ★</b></span><span>Size <b>${app.size} MB</b></span><span>Category <b>${esc(app.cat)}</b></span><span>Price <b>${esc(app.price||"Free")}</b></span></div>
+   <div class="btn-row">${actionBtns(app,false)}<button class="btn ghost" type="button" data-open="${app.id}">View Details</button></div></div>
+   <div class="feat-phone" aria-hidden="true"><div class="feat-screen" style="background:${esc(app.grad)}">
+     <div class="bubble">Welcome to ${esc(app.name)} ✨</div><div class="bigicon">${app.logo?`<img src="${app.logo}" style="width:84px;height:84px;border-radius:22px;object-fit:cover;margin:0 auto" alt="">`:esc(app.icon||"📱")}</div>
+     <div class="sname">${esc(app.name)}</div><div class="bubble">by ${esc(app.developer||"TWK Universe")} 💙</div>
+   </div></div></article>`).join("");
+ $("#slideDots").innerHTML=list.map((_,i)=>`<button class="dotb ${i===slideIdx?"active":""}" type="button" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join("");
+ updateSlide(false); bindActions();
+ document.querySelectorAll("[data-dot]").forEach(d=>d.onclick=()=>{slideIdx=+d.dataset.dot;updateSlide(true);restartSlider();});
+}
+function updateSlide(anim){const list=featuredApps();$("#slides").style.transform=`translateX(-${slideIdx*100}%)`;
+ document.querySelectorAll(".dotb").forEach((d,i)=>d.classList.toggle("active",i===slideIdx));}
+function nextSlide(dir){const n=featuredApps().length;slideIdx=(slideIdx+dir+n)%n;updateSlide(true);}
+function restartSlider(){clearInterval(slideTimer);if(reducedMotion)return;
+ slideTimer=setInterval(()=>{if(!editing&&!document.hidden)nextSlide(1);},3000);}
+$("#slideNext").onclick=()=>{nextSlide(1);restartSlider();};
+$("#slidePrev").onclick=()=>{nextSlide(-1);restartSlider();};
+const sliderEl=$("#slider");
+sliderEl.addEventListener("mouseenter",()=>clearInterval(slideTimer));
+sliderEl.addEventListener("mouseleave",restartSlider);
+let touchX=null;
+sliderEl.addEventListener("touchstart",e=>{touchX=e.touches[0].clientX;clearInterval(slideTimer);},{passive:true});
+sliderEl.addEventListener("touchend",e=>{if(touchX==null)return;const dx=e.changedTouches[0].clientX-touchX;
+ if(Math.abs(dx)>45)nextSlide(dx<0?1:-1);touchX=null;restartSlider();},{passive:true});
+function visibleApps(){
+ let list=APPS.filter(a=>(activeCat==="All"||a.cat===activeCat)&&(a.name+" "+a.cat+" "+a.desc+" "+(a.developer||"")).toLowerCase().includes(query.toLowerCase()));
+ if(sortBy==="rating")list.sort((a,b)=>b.rating-a.rating);
+ else if(sortBy==="downloads")list.sort((a,b)=>b.downloads-a.downloads);
+ else if(sortBy==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ else if(sortBy==="size")list.sort((a,b)=>a.size-b.size);
+ else list.sort((a,b)=>(b.featured-a.featured)||(b.real-a.real)||(b.downloads-a.downloads));
+ return list;
+}
+function cardHTML(app){
+ return `<article class="app-card glass" data-card="${app.id}" tabindex="0" aria-label="${esc(app.name)}">
+  <button class="pill-btn light edit-app-btn" type="button" data-editapp="${app.id}">✏️ Edit App</button>
+  <div class="app-top"><div class="app-icon" style="background:${esc(app.grad)}">${iconHTML(app)}</div>
+   <div style="min-width:0"><h3 data-appfield="name" data-appid="${app.id}">${esc(app.name)}</h3>
+   <p class="dev" data-appfield="developer" data-appid="${app.id}">${esc(app.developer||"TWK Universe")}</p>
+   <p class="cat" data-appfield="cat" data-appid="${app.id}">${esc(app.cat)}</p>
+   <div class="badge-row">${badgeHTML(app)}</div></div></div>
+  <p class="app-desc" data-appfield="desc" data-appid="${app.id}">${esc(app.desc)}</p>
+  <div class="app-foot"><span class="rate">${app.rating}</span><span class="stars">${stars(app.rating)}</span><span class="size">${app.size} MB</span><span class="spacer"></span>${actionBtns(app,true)}</div>
+ </article>`;
+}
+function renderGrid(animate){
+ const list=visibleApps(),grid=$("#appGrid");
+ grid.innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty glass"><b>No apps found 🔍</b>Try another search or category — the Open World is big.</div>`;
+ $("#resultCount").textContent=list.length+" app"+(list.length===1?"":"s")+(activeCat!=="All"?" in "+activeCat:"");
+ if(animate&&!reducedMotion)[...grid.children].forEach((el,i)=>{el.style.opacity="0";el.style.transform="translateY(22px)";
+  setTimeout(()=>{el.style.transition="opacity .5s,transform .5s";el.style.opacity="1";el.style.transform="";},55*i);});
+ bindActions();bindCards();
+}
+function rankHTML(app,i){
+ return `<div class="rank-row" data-card="${app.id}" tabindex="0"><span class="rank-num">${i+1}</span>
+  <div class="app-icon" style="background:${esc(app.grad)}">${iconHTML(app)}</div>
+  <div class="rinfo"><h4>${esc(app.name)} ${app.real?'<span class="badge-real">✔ TWK</span>':""}</h4>
+  <p>${esc(app.cat)} · ${app.rating} ★ · ${fmtDL(app.downloads)}</p></div>
+  <button class="btn small ${installed[app.id]?"installed":""}" type="button" data-install="${app.id}">${installed[app.id]?"▶ Open":"⬇ GET"}</button></div>`;
+}
+function renderCharts(){
+ $("#topFree").innerHTML=[...APPS].sort((a,b)=>b.downloads-a.downloads).slice(0,5).map(rankHTML).join("");
+ $("#trending").innerHTML=[...APPS].sort((a,b)=>(b.rating*100000+b.downloads)-(a.rating*100000+a.downloads)).slice(0,5).map(rankHTML).join("");
+ bindActions();bindCards();
+}
+function renderChips(){
+ $("#chips").innerHTML=CATEGORIES.map(c=>`<button class="chip ${c===activeCat?"active":""}" type="button" data-cat="${c}">${c==="All"?"🌐 All":c}</button>`).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderGrid(true);});
+}
+function renderStats(){
+ $("#statApps").textContent=APPS.length;
+ $("#statOriginals").textContent=APPS.filter(a=>a.real).length;
+ $("#statRating").textContent=(APPS.reduce((s,a)=>s+(+a.rating||0),0)/Math.max(1,APPS.length)).toFixed(1)+"★";
+}
+function renderAll(){applySite();renderStats();renderSlider();renderChips();renderGrid(false);renderCharts();}
+/* ---------- actions: install / visit / home screen ---------- */
+const installing={};
+function doInstall(id){
+ const app=APPS.find(a=>a.id===id);if(!app)return;
+ if(installed[id]){ if(app.url)window.open(app.url,"_blank","noopener"); else toast("▶ Opening "+app.name+" … (demo)"); return; }
+ if(app.installUrl){window.open(app.installUrl,"_blank","noopener");installed[id]=true;saveInstalled();renderAll();toast("⬇ Install page opened for "+app.name);return;}
+ if(installing[id])return;installing[id]=true;
+ const modalOpen=$("#modalBack").classList.contains("open")&&currentApp&&currentApp.id===id;
+ const bar=$("#modalProgress");if(modalOpen)bar.style.display="block";
+ let pct=0;
+ document.querySelectorAll(`[data-install="${id}"]`).forEach(b=>{b.disabled=true;b.textContent="⬇ 0%";});
+ const tick=setInterval(()=>{pct+=4+Math.random()*9;
+  if(pct>=100){clearInterval(tick);installed[id]=true;saveInstalled();delete installing[id];
+   if(modalOpen){bar.querySelector("i").style.width="100%";setTimeout(()=>{bar.style.display="none";bar.querySelector("i").style.width="0";},450);}
+   renderAll();if(modalOpen)openApp(id);
+   toast("✓ "+app.name+" installed (demo) — এখন Open চাপো");
+  }else{document.querySelectorAll(`[data-install="${id}"]`).forEach(b=>b.textContent="⬇ "+Math.floor(pct)+"%");
+   if(modalOpen)bar.querySelector("i").style.width=pct+"%";}
+ },110);
+}
+function visitApp(id){
+ const app=APPS.find(a=>a.id===id);if(!app)return;
+ if(app.url)window.open(app.url,"_blank","noopener");
+ else toast(editing?"🌐 Website URL এখনো দেওয়া নেই — ✏️ Edit App থেকে URL বসাও":"🌐 "+app.name+"-এর website link শীঘ্রই আসছে");
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
+let homeAppId=null;
+async function addHome(id){
+ const app=APPS.find(a=>a.id===id);homeAppId=id;
+ if(deferredPrompt){deferredPrompt.prompt();const r=await deferredPrompt.userChoice.catch(()=>null);
+  if(r&&r.outcome==="accepted")toast("🎉 Home screen-এ যোগ হয়ে গেছে!");deferredPrompt=null;return;}
+ $("#homeIntro").textContent=(app?app.name+" — ":"")+"App install না করেই website-টাকে phone-এর home screen-এ app-এর মতো icon হিসেবে save করা যায়। নিচের step গুলো follow করো:";
+ $("#homeBack").classList.add("open");
+}
+$("#homeVisitBtn").onclick=()=>{if(homeAppId)visitApp(homeAppId);};
+function bindActions(){
+ document.querySelectorAll("[data-install]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(!editing)doInstall(b.dataset.install);});
+ document.querySelectorAll("[data-visit]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(!editing)visitApp(b.dataset.visit);});
+ document.querySelectorAll("[data-home]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(!editing)addHome(b.dataset.home);});
+ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(!editing)openApp(b.dataset.open);});
+ document.querySelectorAll("[data-editapp]").forEach(b=>b.onclick=e=>{e.stopPropagation();openAppForm(b.dataset.editapp);});
+}
+function bindCards(){
+ document.querySelectorAll("[data-card]").forEach(el=>{
+  el.onclick=e=>{if(editing)return;if(e.target.closest("button"))return;openApp(el.dataset.card);};
+  el.onkeydown=e=>{if(!editing&&e.key==="Enter")openApp(el.dataset.card);};
+ });
+}
+/* ---------- detail modal ---------- */
+function openApp(id){
+ const app=APPS.find(a=>a.id===id);if(!app)return;currentApp=app;
+ $("#modalIcon").innerHTML=iconHTML(app);$("#modalIcon").style.background=app.grad;
+ $("#modalName").textContent=app.name;
+ $("#modalDev").textContent=app.developer||"TWK Universe";
+ $("#modalCat").textContent=app.cat;
+ $("#modalBadge").innerHTML=badgeHTML(app);
+ $("#modalMeta").innerHTML=`<div class="meta glass"><b>${app.rating} ★</b><span>${esc(app.reviews)} reviews</span></div>
+  <div class="meta glass"><b>${fmtDL(app.downloads)}</b><span>Downloads</span></div>
+  <div class="meta glass"><b>${app.size} MB</b><span>Size</span></div>
+  <div class="meta glass"><b>v${esc(app.version)}</b><span>Version</span></div>
+  <div class="meta glass"><b>${esc(app.price||"Free")}</b><span>Price</span></div>`;
+ $("#modalActions").innerHTML=actionBtns(app,false);
+ $("#modalNote").textContent=installed[app.id]?"✓ Installed — Open চাপলেই website/app খুলবে":"Free · Install অথবা home screen-এ যোগ করো, install ছাড়াই চলবে";
+ $("#modalProgress").style.display="none";
+ if(app.shots&&app.shots.length){
+  $("#modalShots").innerHTML=app.shots.map(s=>`<div class="shot" style="padding:8px"><img src="${s}" alt="${esc(app.name)} screenshot"></div>`).join("");
+ }else{
+  const shots=[["Welcome",app.icon||"📱"],["Liquid Glass","✨"],["Fast & Smooth","⚡"],["Made for You","💙"]];
+  $("#modalShots").innerHTML=shots.map((s,i)=>`<div class="shot" style="background:linear-gradient(165deg,${["rgba(2,132,199,.85)","rgba(99,102,241,.85)","rgba(225,29,72,.8)","rgba(14,165,233,.85)"][i]},rgba(224,242,254,.95))">
+   <i class="short"></i><i class="mid"></i><div class="big">${esc(s[1])}</div><i></i><i class="short"></i><p>${s[0]}</p></div>`).join("");
+ }
+ $("#modalDesc").textContent=app.desc;
+ $("#modalFeatures").innerHTML=(app.features||[]).map(f=>`<li>${esc(f)}</li>`).join("");
+ $("#modalBack").classList.add("open");document.body.style.overflow="hidden";bindActions();
+}
+function closeModal(){$("#modalBack").classList.remove("open");document.body.style.overflow="";currentApp=null;}
+$("#modalClose").onclick=closeModal;
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{$("#"+b.dataset.close).classList.remove("open");document.body.style.overflow="";});
+document.querySelectorAll(".modal-back").forEach(m=>m.addEventListener("click",e=>{if(e.target===m){m.classList.remove("open");document.body.style.overflow="";}}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-back.open").forEach(m=>m.classList.remove("open"));});
+$("#searchInput").addEventListener("input",e=>{query=e.target.value.trim();renderGrid(false);
+ if(query)document.getElementById("apps").scrollIntoView({behavior:reducedMotion?"auto":"smooth"});});
+$("#sortSelect").addEventListener("change",e=>{sortBy=e.target.value;renderGrid(true);});
+document.querySelectorAll("[data-nav]").forEach(a=>a.addEventListener("click",()=>{
+ const v=a.dataset.nav;if(v==="AI")activeCat="AI";else if(v==="Apps"||v==="All")activeCat="All";
+ renderChips();renderGrid(true);}));
+/* ---------- admin edit (password gated) ---------- */
+function setEditing(on){
+ editing=on;document.body.classList.toggle("editing",on);
+ $("#adminBar").classList.toggle("show",on);
+ $("#editFab").style.display=on?"none":"";
+ document.querySelectorAll("[data-edit],[data-appfield]").forEach(el=>{
+  el.contentEditable=on?"true":"false";el.spellcheck=false;});
+ if(on){document.querySelectorAll("[data-build]").forEach(el=>el.classList.add("built"));clearInterval(slideTimer);}
+ else restartSlider();
+}
+$("#editFab").onclick=()=>{
+ if(sessionStorage.getItem("owai-admin")==="1"){setEditing(true);toast("🔐 Admin Edit Mode ON");}
+ else{$("#pwBack").classList.add("open");$("#pwError").textContent="";setTimeout(()=>$("#pwInput").focus(),80);}
+};
+$("#pwForm").addEventListener("submit",e=>{e.preventDefault();
+ if($("#pwInput").value===ADMIN_PASSWORD){
+  sessionStorage.setItem("owai-admin","1");$("#pwBack").classList.remove("open");$("#pwInput").value="";
+  setEditing(true);toast("🔐 Welcome Admin — Edit Mode ON");
+ }else{$("#pwError").textContent="❌ ভুল password — আবার চেষ্টা করো";$("#pwInput").select();}
+});
+$("#doneBtn").onclick=()=>{setEditing(false);toast("✓ Done — website normal mode-এ ফিরলো");};
+document.addEventListener("click",e=>{
+ if(!editing)return;
+ const a=e.target.closest("a");if(a){e.preventDefault();}
+},true);
+document.addEventListener("focusout",e=>{
+ if(!editing)return;const el=e.target;
+ if(el.dataset&&el.dataset.edit){SITE[el.dataset.edit]=el.textContent.trim();persist();applySite();toast("✓ Saved · auto-save হয়েছে");}
+ if(el.dataset&&el.dataset.appfield){const app=APPS.find(a=>a.id===el.dataset.appid);
+  if(app){app[el.dataset.appfield]=el.textContent.trim();persist();renderSlider();renderCharts();toast("✓ Saved · auto-save হয়েছে");}}
+});
+document.addEventListener("keydown",e=>{
+ if(editing&&e.key==="Enter"&&e.target.isContentEditable&&!e.shiftKey){e.preventDefault();e.target.blur();}
+});
+document.addEventListener("paste",e=>{
+ if(editing&&e.target.isContentEditable){e.preventDefault();
+  document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text"));}
+});
+/* add / edit app form */
+let formAppId=null,formLogo="",formShots=[];
+function fileToDataURL(file,maxDim){return new Promise(res=>{
+ const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  res(c.toDataURL("image/jpeg",.85));};
+ img.onerror=()=>res("");img.src=url;});}
+function refreshThumbs(){
+ $("#logoThumb").innerHTML=formLogo?`<img class="logo-thumb" src="${formLogo}" alt="logo">`:"";
+ $("#shotThumbs").innerHTML=formShots.map(s=>`<img src="${s}" alt="screenshot">`).join("");
+}
+function openAppForm(id){
+ formAppId=id||null;const f=$("#appForm");f.reset();
+ const app=id?APPS.find(a=>a.id===id):null;
+ $("#appFormTitle").textContent=app?"✏️ Edit App — "+app.name:"➕ Add New App";
+ $("#deleteAppBtn").style.display=app?"":"none";
+ formLogo=app?(app.logo||""):"";formShots=app?[...(app.shots||[])]:[];
+ if(app){f.name.value=app.name;f.developer.value=app.developer||"";f.cat.value=app.cat;f.icon.value=app.icon||"";
+  f.desc.value=app.desc;f.features.value=(app.features||[]).join("\n");f.size.value=app.size;f.version.value=app.version;
+  f.rating.value=app.rating;f.reviews.value=app.reviews;f.downloads.value=app.downloads;f.price.value=app.price||"Free";
+  f.url.value=app.url||"";f.installUrl.value=app.installUrl||"";f.grad.value=app.grad;
+  f.real.checked=!!app.real;f.featured.checked=!!app.featured;}
+ else{f.developer.value="TWK Universe";f.icon.value="📱";f.price.value="Free";f.version.value="1.0.0";f.rating.value="4.8";}
+ refreshThumbs();$("#appFormBack").classList.add("open");document.body.style.overflow="hidden";
+}
+$("#addAppBtn").onclick=()=>openAppForm(null);
+$("#appForm").addEventListener("change",async e=>{
+ if(e.target.name==="logoFile"&&e.target.files[0]){formLogo=await fileToDataURL(e.target.files[0],512);refreshThumbs();}
+ if(e.target.name==="shotFiles"&&e.target.files.length){
+  for(const file of e.target.files)formShots.push(await fileToDataURL(file,800));
+  refreshThumbs();}
+});
+$("#appForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target;
+ const data={name:f.name.value.trim(),developer:f.developer.value.trim()||"TWK Universe",cat:f.cat.value,
+  icon:f.icon.value.trim()||"📱",logo:formLogo,shots:formShots,grad:f.grad.value,desc:f.desc.value.trim(),
+  features:f.features.value.split("\n").map(s=>s.trim()).filter(Boolean),
+  size:parseFloat(f.size.value)||0,version:f.version.value.trim()||"1.0.0",
+  rating:Math.min(5,Math.max(0,parseFloat(f.rating.value)||0)),reviews:f.reviews.value.trim()||"0",
+  downloads:parseInt(f.downloads.value)||0,price:f.price.value.trim()||"Free",
+  url:f.url.value.trim(),installUrl:f.installUrl.value.trim(),
+  real:f.real.checked,featured:f.featured.checked};
+ if(formAppId){Object.assign(APPS.find(a=>a.id===formAppId),data);toast("✓ "+data.name+" updated");}
+ else{data.id="app-"+Date.now().toString(36);APPS.unshift(data);toast("🎉 "+data.name+" store-এ যোগ হয়েছে");}
+ persist();$("#appFormBack").classList.remove("open");document.body.style.overflow="";
+ renderAll();setEditing(true);
+});
+$("#deleteAppBtn").onclick=()=>{
+ const app=APPS.find(a=>a.id===formAppId);if(!app)return;
+ if(!confirm("সত্যিই delete করবে? "+app.name))return;
+ APPS=APPS.filter(a=>a.id!==formAppId);persist();
+ $("#appFormBack").classList.remove("open");document.body.style.overflow="";
+ renderAll();setEditing(true);toast("🗑️ "+app.name+" deleted");
+};
+$("#resetBtn").onclick=()=>{
+ if(!confirm("সব edit মুছে original website-এ ফিরবে?"))return;
+ localStorage.removeItem(LS_KEY);location.reload();
+};
+$("#downloadBtn").onclick=()=>{
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector("#swarm").innerHTML="";
+ clone.querySelectorAll(".modal-back").forEach(m=>m.classList.remove("open"));
+ const bar=clone.querySelector("#adminBar");if(bar)bar.classList.remove("show");
+ clone.querySelector("body").classList.remove("editing");
+ const baked=document.createElement("script");
+ baked.textContent="window.__OWAI_OVERRIDES__="+JSON.stringify({site:SITE,apps:APPS}).replace(/</g,"\\u003c")+";";
+ const mainScript=[...clone.querySelectorAll("script")].pop();
+ mainScript.parentNode.insertBefore(baked,mainScript);
+ const html="<!DOCTYPE html>\n"+clone.outerHTML;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+ a.download="open-world-ai-app-store.html";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast("💾 Final website download হয়েছে — এই file-টাই upload করে live করো");
+};
+/* ---------- swarm cursor build intro (light theme) ---------- */
+const swarmLayer=$("#swarm");let cursorPool=[];
+function cursorSVG(color){return `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.5 13.5 L16 21 L13 22.5 L9.5 15 L4 19 Z" fill="${color}" stroke="#fff" stroke-width="1.4"/></svg>`;}
+function makeCursor(i){const[label,color]=AGENTS[i%AGENTS.length];
+ const el=document.createElement("div");el.className="swarm-cursor";
+ el.innerHTML=cursorSVG(color)+`<span class="swarm-label" style="background:${color}">${label}</span>`;
+ swarmLayer.appendChild(el);return{el,x:Math.random()*innerWidth,y:-70,busy:false,color};}
+function freeCursor(){for(const c of cursorPool)if(!c.busy)return c;
+ if(cursorPool.length<AGENTS.length){const c=makeCursor(cursorPool.length);cursorPool.push(c);return c;}return cursorPool[0];}
+function pulse(el,color){const r=el.getBoundingClientRect();if(!r.width)return;
+ const p=document.createElement("div");p.className="build-pulse";
+ p.style.cssText=`left:${r.left-4}px;top:${r.top-4}px;width:${r.width+8}px;height:${r.height+8}px;border-color:${color}`;
+ document.body.appendChild(p);setTimeout(()=>p.remove(),900);}
+function flyBuild(el,done){
+ if(reducedMotion||!el){if(el)el.classList.add("built");done&&done();return;}
+ const c=freeCursor();c.busy=true;c.el.style.opacity="1";
+ const r=el.getBoundingClientRect();
+ const tx=r.left+Math.min(70,r.width*.3),ty=r.top+Math.min(34,r.height*.4);
+ const sx=c.x,sy=c.y,t0=performance.now(),dur=620+Math.random()*260,arc=70+Math.random()*90;
+ (function frame(now){const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);
+  c.x=sx+(tx-sx)*e;c.y=sy+(ty-sy)*e-Math.sin(t*Math.PI)*arc*.35;
+  c.el.style.transform=`translate(${c.x}px,${c.y}px)`;
+  if(t<1)requestAnimationFrame(frame);
+  else{el.classList.add("built");pulse(el,c.color);let w=0;
+   const wig=setInterval(()=>{w++;c.el.style.transform=`translate(${c.x+Math.sin(w*1.6)*7}px,${c.y+Math.cos(w*1.6)*5}px)`;
+    if(w>5){clearInterval(wig);c.busy=false;setTimeout(()=>{if(!c.busy)c.el.style.opacity="0";},900);done&&done();}},55);}
+ })(t0);
+}
+function buildSequence(els){els.forEach((el,i)=>setTimeout(()=>flyBuild(el),i*300));}
+function startIntro(){
+ if(reducedMotion){document.querySelectorAll("[data-build]").forEach(el=>el.classList.add("built"));return;}
+ document.body.classList.add("js-build");
+ buildSequence([...document.querySelectorAll(".hero [data-build]")]);
+ setTimeout(()=>document.querySelectorAll("[data-build]").forEach(el=>el.classList.add("built")),7000);
+}
+const io=new IntersectionObserver(es=>{es.forEach(en=>{
+ if(en.isIntersecting&&!en.target.classList.contains("built")){flyBuild(en.target);io.unobserve(en.target);}});},{threshold:.18});
+document.querySelectorAll("section [data-build], footer[data-build]").forEach(el=>io.observe(el));
+$("#replayBtn").onclick=()=>{
+ window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
+ const heroEls=[...document.querySelectorAll(".hero [data-build]")];
+ heroEls.forEach(el=>el.classList.remove("built"));
+ cursorPool.forEach(c=>{c.y=-70;c.x=Math.random()*innerWidth;});
+ setTimeout(()=>buildSequence(heroEls),reducedMotion?0:450);
+ toast("↻ Rebuilding the store with swarm cursors…");
+};
+/* init */
+renderAll();startIntro();restartSlider();
+</script>
+</body>
+</html>
