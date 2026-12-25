@@ -1,192 +1,366 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The World of Kaushik</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="The World of Kaushik — app store, universe hub, messaging, reminders, trading and portfolio creations by Kaushik Sikdar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-snap-type:y proximity}
-body{background:#030409;color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
-#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 70% 30%,transparent 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.78) 100%)}
+:root{--red:#ff2a3c;--red2:#ff5a3c;--blue:#00cfff;--blue2:#38bdf8;--ink:#fff;--mut:#c7d2e8;--glass:rgba(10,14,28,.34);--line:rgba(255,255,255,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#04060f;color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.glow.r{top:-22vmax;right:-18vmax;background:radial-gradient(circle,rgba(255,42,60,.55),transparent 65%)}
+.glow.b{bottom:-24vmax;left:-18vmax;background:radial-gradient(circle,rgba(0,207,255,.5),transparent 65%)}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%)}
 main{position:relative;z-index:2}
-section{min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;padding:96px 7vw;position:relative}
-.kicker{font-family:Orbitron;letter-spacing:.35em;font-size:12px;color:#38bdf8;text-transform:uppercase}
-h1,h2{font-family:Orbitron;line-height:.95;text-transform:uppercase}
-h1{font-size:clamp(52px,11vw,150px);font-weight:900;margin:18px 0}
-h1 .red{color:#ff2a3c;text-shadow:0 0 34px rgba(255,42,60,.75)}
-h1 .blue{color:#22d3ee;text-shadow:0 0 34px rgba(34,211,238,.75)}
-h2{font-size:clamp(40px,7.5vw,96px);font-weight:900;margin:14px 0}
-.lead{max-width:640px;font-size:clamp(16px,2vw,21px);line-height:1.65;color:#dbeafe}
-.panel{max-width:760px;background:linear-gradient(135deg,rgba(255,42,60,.10),rgba(2,6,23,.42) 45%,rgba(34,211,238,.12));border:1px solid rgba(125,211,252,.35);backdrop-filter:blur(10px);border-radius:26px;padding:clamp(26px,4vw,52px);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);opacity:0;transform:translateX(-70px) skewX(-2deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
-section:nth-child(even) .panel{margin-left:auto;transform:translateX(70px) skewX(2deg);border-color:rgba(255,42,60,.42)}
+section{min-height:100svh;display:flex;align-items:center;padding:64px 7vw;position:relative;scroll-snap-align:start}
+html{scroll-snap-type:y proximity}
+.corner{position:fixed;top:12px;right:12px;z-index:50;font-family:Orbitron,monospace;font-size:9px;letter-spacing:.14em;padding:7px 10px;border:1px solid var(--line);border-radius:99px;background:rgba(8,12,26,.4);backdrop-filter:blur(10px);color:var(--mut)}
+.corner b{color:#fff}
+#adminBtn{position:fixed;left:12px;bottom:12px;z-index:60;font-size:10px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(8,12,26,.55);color:#fff;cursor:pointer;backdrop-filter:blur(10px)}
+#adminBtn:hover{border-color:var(--blue)}
+.progress{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:7px}
+.progress button{width:6px;height:6px;border-radius:99px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0;transition:.3s}
+.progress button.on{height:20px;background:linear-gradient(var(--red),var(--blue))}
+.hero{flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.kicker{font-family:Orbitron;font-size:8px;letter-spacing:.5em;color:var(--blue);text-transform:uppercase}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(39px,8.25vw,112px);line-height:.98;letter-spacing:.01em;margin:14px 0 10px;text-shadow:0 0 34px rgba(255,42,60,.35),0 0 34px rgba(0,207,255,.3)}
+h1 .l1{display:block;background:linear-gradient(92deg,#fff 10%,var(--red2) 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .l2{display:block;background:linear-gradient(92deg,var(--blue),#fff 60%,var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:11px;color:var(--mut);max-width:420px;line-height:1.7}
+.btn{display:inline-block;margin-top:16px;font-family:Orbitron;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-decoration:none;padding:9px 18px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0a0f22,#0a0f22) padding-box,linear-gradient(92deg,var(--red),var(--blue)) border-box;cursor:pointer;transition:.25s}
+.btn:hover{box-shadow:0 0 18px rgba(255,42,60,.45),0 0 18px rgba(0,207,255,.4);transform:translateY(-1px)}
+.btn.ghost{background:rgba(10,14,28,.4);border-color:var(--line)}
+.hint{margin-top:34px;font-size:8px;letter-spacing:.4em;color:var(--mut);text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.panel{max-width:330px;padding:16px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);opacity:0;transform:translateX(-46px) skewX(-2deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+section.alt{justify-content:flex-end}
+section.alt .panel{transform:translateX(46px) skewX(2deg)}
 section.in .panel{opacity:1;transform:none}
-.hero .panel{max-width:980px;background:transparent;border:0;backdrop-filter:none;box-shadow:none}
-.counter{font-family:Orbitron;font-size:14px;letter-spacing:.3em;color:#fda4af}.counter span{color:#7dd3fc}
-.icon{font-size:54px;width:92px;height:92px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(135deg,rgba(255,42,60,.35),rgba(34,211,238,.35));border:1px solid rgba(255,255,255,.35);box-shadow:0 0 36px rgba(255,42,60,.35),0 0 36px rgba(34,211,238,.25);margin-bottom:20px;overflow:hidden}
-.icon img{width:100%;height:100%;object-fit:cover}
-.tags{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tag{padding:8px 13px;border-radius:999px;border:1px solid rgba(125,211,252,.5);color:#bae6fd;background:rgba(14,165,233,.10);font-size:13px;font-weight:700}.tag:nth-child(even){border-color:rgba(255,42,60,.55);color:#fecdd3;background:rgba(255,42,60,.10)}
-.btn{display:inline-flex;gap:10px;align-items:center;padding:15px 24px;border-radius:999px;border:0;cursor:pointer;font-weight:900;text-decoration:none;color:#fff;background:linear-gradient(90deg,#e11d48,#ff2a3c 45%,#0284c7 100%);box-shadow:0 0 28px rgba(255,42,60,.35),0 0 28px rgba(34,211,238,.25);transition:.25s;font-family:inherit;font-size:15px}
-.btn:hover{transform:translateY(-3px) scale(1.02)}
-.btn.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.55);box-shadow:none}
-#progress{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
-#progress a{width:10px;height:34px;border-radius:99px;background:rgba(255,255,255,.18);display:block;transition:.3s}
-#progress a.on{background:linear-gradient(#ff2a3c,#22d3ee);box-shadow:0 0 16px rgba(34,211,238,.8);height:52px}
-.corner{position:fixed;z-index:30;top:16px;left:16px;font-family:Orbitron;letter-spacing:.25em;font-size:11px;color:#bae6fd;background:rgba(2,6,23,.45);border:1px solid rgba(125,211,252,.35);padding:10px 14px;border-radius:999px;backdrop-filter:blur(10px)}
-.corner b{color:#fb7185}
-#adminBtn{position:fixed;z-index:40;left:16px;bottom:16px;padding:11px 16px;border-radius:999px;border:1px solid rgba(125,211,252,.6);background:rgba(2,6,23,.65);color:#fff;font-weight:800;cursor:pointer;backdrop-filter:blur(10px)}
-#adminBar{position:fixed;z-index:41;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:8px;flex-wrap:wrap;justify-content:center;background:rgba(2,6,23,.82);border:1px solid rgba(255,42,60,.5);padding:10px;border-radius:20px;backdrop-filter:blur(14px);max-width:96vw}
-#adminBar button{padding:10px 14px;border-radius:999px;border:1px solid rgba(125,211,252,.5);background:rgba(255,255,255,.08);color:#fff;font-weight:800;cursor:pointer}
-body.admin #adminBar{display:flex}
-body.admin [data-edit]{outline:1px dashed rgba(34,211,238,.8);outline-offset:3px;cursor:text}
-body.admin [data-edit]:hover{outline-color:#ff2a3c}
-.editSec{display:none;margin-left:10px}.admin .editSec{display:inline-flex}
-.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:18px}
-.modal.open{display:grid}.box{width:min(620px,96vw);max-height:92svh;overflow:auto;background:linear-gradient(145deg,rgba(255,42,60,.16),rgba(2,6,23,.94) 45%,rgba(34,211,238,.16));border:1px solid rgba(125,211,252,.5);border-radius:26px;padding:28px}
-.box h3{font-family:Orbitron;margin-bottom:16px}.box label{display:block;font-size:13px;font-weight:800;color:#bae6fd;margin:13px 0 6px}
-.box input,.box textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(125,211,252,.45);background:rgba(255,255,255,.07);color:#fff;font:inherit}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.err{color:#fda4af;font-weight:800;margin-top:10px}
-#toast{position:fixed;z-index:80;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;background:rgba(2,6,23,.9);border:1px solid rgba(125,211,252,.6);padding:13px 18px;border-radius:999px;font-weight:800;transition:.3s;pointer-events:none;max-width:92vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-.contactWrap{position:relative;width:100%;min-height:78svh}
-.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:16px 20px;border-radius:999px;text-decoration:none;color:#fff;font-weight:900;background:linear-gradient(135deg,rgba(255,42,60,.28),rgba(2,6,23,.5),rgba(34,211,238,.28));border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(12px);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 26px rgba(34,211,238,.25);animation:drift var(--dur) ease-in-out infinite alternate;will-change:transform}
-.chip:hover{animation-play-state:paused;border-color:#fff;box-shadow:0 0 36px rgba(255,42,60,.55),0 0 36px rgba(34,211,238,.55);z-index:5}
-.chip small{display:block;color:#bae6fd;font-weight:700}
-@keyframes drift{0%{transform:translate(0,0) rotate(-2deg)}33%{transform:translate(var(--x1),var(--y1)) rotate(2deg)}66%{transform:translate(var(--x2),var(--y2)) rotate(-1deg)}100%{transform:translate(var(--x3),var(--y3)) rotate(3deg)}}
-.scrollHint{margin-top:34px;color:#bae6fd;font-family:Orbitron;letter-spacing:.3em;font-size:12px;animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}
-@media(max-width:760px){section{padding:84px 18px}.panel{max-width:100%}#progress{right:8px}.chip{padding:12px 15px;font-size:14px}.corner{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.panel{opacity:1;transform:none}}
-</style></head><body>
-<canvas id="bg"></canvas><div class="vignette"></div>
-<div class="corner"><b>TWK</b> · <span id="clock">IST</span> · BASIRHAT</div>
-<nav id="progress" aria-label="Progress"></nav>
+.count{font-family:Orbitron;font-size:9px;letter-spacing:.3em;color:var(--mut)}
+.count b{color:var(--red2)}section.alt .count b{color:var(--blue)}
+.tile{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin:10px 0;background:linear-gradient(135deg,rgba(255,42,60,.35),rgba(0,207,255,.35));border:1px solid var(--line);overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover}
+h2{font-family:Orbitron;font-size:clamp(17px,1.9vw,23px);font-weight:800;line-height:1.15;margin-bottom:7px}
+.desc{font-size:11px;line-height:1.65;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tags span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid rgba(255,90,60,.5);color:#ffb3a7}
+.tags span:nth-child(even){border-color:rgba(0,207,255,.5);color:#a8e9ff}
+.contact{flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+.contact h2{font-size:clamp(20px,2.6vw,30px)}
+.flow{position:relative;width:100%;height:52vh;margin-top:10px}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:rgba(10,14,28,.45);border:1px solid var(--line);backdrop-filter:blur(10px);color:#fff;text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap;animation:drift var(--dur,14s) ease-in-out infinite alternate;will-change:transform}
+.chip small{display:block;font-size:8px;color:var(--mut);font-weight:400}
+.chip .ic{font-size:15px}
+.chip:hover{animation-play-state:paused;border-color:var(--blue);box-shadow:0 0 20px rgba(0,207,255,.45);z-index:5}
+@keyframes drift{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(var(--dx,60px),var(--dy,-40px)) rotate(2deg)}}
+footer{position:relative;z-index:2;text-align:center;padding:18px;font-size:9px;letter-spacing:.25em;color:var(--mut);text-transform:uppercase}
+/* Admin */
+body.admin [data-edit]{outline:1px dashed rgba(0,207,255,.75);outline-offset:3px;cursor:text;border-radius:4px}
+body.admin [data-edit]:hover{outline-color:var(--red2)}
+.adminbar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:70;display:none;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:16px;background:rgba(6,10,22,.82);border:1px solid var(--line);backdrop-filter:blur(14px);max-width:94vw}
+body.admin .adminbar{display:flex}
+.adminbar button{font-size:10px;font-weight:600;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.adminbar button:hover{border-color:var(--blue)}
+.sec-tools{display:none;gap:5px;margin-top:10px}
+body.admin .sec-tools{display:flex}
+.sec-tools button{font-size:9px;padding:5px 9px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(2,4,10,.66);backdrop-filter:blur(8px);padding:16px}
+.modal.open{display:grid}
+.box{width:min(420px,94vw);max-height:88svh;overflow:auto;padding:20px;border-radius:18px;background:rgba(10,15,30,.92);border:1px solid var(--line)}
+.box h3{font-family:Orbitron;font-size:14px;margin-bottom:12px}
+.box label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.box input,.box textarea,.box select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:13px}
+.box .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.err{color:#ff8a7a;font-size:11px;min-height:14px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);z-index:95;padding:9px 16px;border-radius:99px;background:rgba(8,12,26,.9);border:1px solid var(--line);font-size:11px;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){section{padding:56px 20px}.panel{max-width:280px}.progress{right:8px}.flow{height:58vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.panel{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow r"></div><div class="glow b"></div><div class="vig"></div>
+<div class="corner"><b id="clock">--:--</b> IST · <span data-edit="location">Paikpara, Basirhat</span></div>
+<nav class="progress" id="progress" aria-label="Sections"></nav>
 <main id="app"></main>
-<button id="adminBtn">✏️ Admin Edit</button>
-<div id="adminBar"><strong style="align-self:center">ADMIN MODE</strong><button id="addSec">➕ Add Section</button><button id="editContact">☎️ Contact Links</button><button id="downloadBtn">💾 Save / Download</button><button id="resetBtn">↺ Reset</button><button id="exitAdmin">✓ Done</button></div>
-<div class="modal" id="passModal"><div class="box"><h3>ADMIN ACCESS</h3><p class="lead" style="font-size:15px">Enter the admin password to edit this website.</p><label>Password</label><input type="password" id="passInput" autocomplete="current-password"><div class="err" id="passErr"></div><div class="row"><button class="btn" id="passGo">Unlock</button><button class="btn ghost" data-close>Cancel</button></div></div></div>
-<div class="modal" id="formModal"><div class="box"><h3 id="formTitle">EDIT</h3><div id="formFields"></div><div class="row"><button class="btn" id="formSave">Save</button><button class="btn ghost" id="formDelete" style="display:none">Delete Section</button><button class="btn ghost" data-close>Cancel</button></div></div></div>
-<div id="toast"></div>
+<footer data-edit="footer">The World of Kaushik · TWK Universe</footer>
+<button id="adminBtn">✏️ Admin</button>
+<div class="adminbar">
+  <button id="addSec">➕ Add Section</button>
+  <button id="editContact">📇 Contact Links</button>
+  <button id="dlBtn">💾 Save / Download Website</button>
+  <button id="resetBtn">↺ Reset</button>
+  <button id="doneBtn">✓ Done</button>
+</div>
+<div class="modal" id="passModal"><div class="box">
+  <h3>Admin Login</h3><p style="font-size:12px;color:var(--mut)">Enter the admin password to edit this website.</p>
+  <label>Password</label><input type="password" id="passInput" autocomplete="current-password">
+  <div class="err" id="passErr"></div>
+  <div class="row"><button class="btn" id="passGo">Unlock</button><button class="btn ghost" data-close>Cancel</button></div>
+</div></div>
+<div class="modal" id="formModal"><div class="box" id="formBox"></div></div>
+<div class="toast" id="toast"></div>
+<noscript><div style="position:relative;z-index:2;padding:80px 24px;text-align:center"><h1>THE WORLD OF KAUSHIK</h1><p>Open World AI App · TWK Universe · Call Bharat · Forget Birthday · AI Trading Website · Kaushik Portfolio · Volume Mixer</p><p>Call +91 6296610276 · Paikpara, Basirhat, West Bengal</p></div></noscript>
 <script>
-/* ===== EDITABLE DATA (admin edits save over this) ===== */
+/* ============================================================
+   THE WORLD OF KAUSHIK — all content lives in DEFAULT_DATA below.
+   Edit text/links here in code, or use the Admin button on the page.
+   NOTE: the admin password check is client-side demo protection only
+   (readable in source). Real public security needs a backend login.
+   ============================================================ */
 const DEFAULT_DATA={
-heroKicker:"Welcome to the universe of creations",
-heroTitle1:"THE WORLD",heroTitle2:"OF KAUSHIK",
-heroLead:"One scroll. Every creation. Apps, stores, trading systems, cameras and code — built by Kaushik Sikdar from Basirhat, West Bengal, for the open world.",
-heroBtn:"Enter My World ↓",
-sections:[
-{icon:"🌐",img:"",title:"Open World AI App",desc:"My own app store — a liquid-glass marketplace where every TWK creation and AI app lives, with install, home-screen and visit-website actions.",tags:["App Store","Liquid Glass","AI Apps"],link:"store.html",btn:"Enter Store →"},
-{icon:"🪐",img:"",title:"TWK Universe",desc:"The command hub of everything I build — a Milky Way galaxy home page with portals to all my websites, work and creations.",tags:["Universe Hub","Galaxy UI","Portals"],link:"index.html",btn:"Enter Universe →"},
-{icon:"💬",img:"",title:"Call Bharat",desc:"A standalone Indian messaging app — follow, message, audio and video call, screen share and verified ticks, built at complete zero cost.",tags:["Messaging","Calling","Screen Share"],link:"https://call-bharat.onrender.com",btn:"Open Call Bharat →"},
-{icon:"🎂",img:"",title:"Forget Birthday",desc:"Never forget a birthday again — relationship-based wishes in Bengali, English and Hindi, beautiful photo cards and reminders before the day.",tags:["Reminder App","Birthday Cards","Offline"],link:"",btn:"Coming Soon"},
-{icon:"📈",img:"",title:"AI Trading Website",desc:"An AI-powered trading platform with community, messaging, scanners and risk tools for crypto, gold and options traders.",tags:["Trading","AI Bot","Community"],link:"",btn:"Coming Soon"},
-{icon:"👤",img:"",title:"Kaushik Portfolio",desc:"My personal portfolio — trader, cinematographer, photographer, editor and AI developer, with swarm-cursor build animation.",tags:["Portfolio","Cinematography","AI Dev"],link:"portfolio.html",btn:"View Portfolio →"},
-{icon:"🎚️",img:"",title:"Volume Mixer",desc:"Per-app volume control for Android — a floating glass mixer to balance music, video and calls exactly the way you want.",tags:["Android","Utility","Floating UI"],link:"",btn:"In Design"}
-],
-contactTitle:"CONTACT",contactLead:"Catch a floating signal — hover to hold it, click to connect.",
-contacts:[
-{icon:"📞",label:"Call Me",sub:"+91 62966 10276",href:"tel:+916296610276"},
-{icon:"💬",label:"WhatsApp",sub:"Chat now",href:"https://wa.me/916296610276?text=Hello%20Kaushik!"},
-{icon:"📸",label:"Instagram",sub:"@tradewith_kaushik",href:"https://www.instagram.com/tradewith_kaushik"},
-{icon:"📷",label:"Instagram 2",sub:"@koushik.ks0",href:"https://www.instagram.com/koushik.ks0"},
-{icon:"👍",label:"Facebook",sub:"Kaushik Sikdar",href:"https://www.facebook.com/"},
-{icon:"📍",label:"Location",sub:"Paikpara, Basirhat",href:"https://www.google.com/maps/search/?api=1&query=Paikpara%2C+Basirhat%2C+West+Bengal"}
-]};
-const BAKED=window.__WOK_OVERRIDES__||null;
-let DATA=JSON.parse(JSON.stringify(BAKED||DEFAULT_DATA));
-try{const s=localStorage.getItem("wok-data");if(s)DATA=JSON.parse(s)}catch(e){}
+ kicker:"Welcome to the future",
+ title1:"THE WORLD OF",title2:"KAUSHIK",
+ subtitle:"One universe. Every creation. Apps, trading, messaging, reminders and design — built by Kaushik Sikdar.",
+ enterText:"Enter the World",
+ location:"Paikpara, Basirhat",
+ footer:"The World of Kaushik · TWK Universe",
+ sections:[
+  {icon:"🛍️",img:"",title:"Open World AI App",desc:"My own app store — discover, install and open every TWK creation from one liquid-glass storefront.",tags:["App Store","AI","TWK"],btn:"Enter Store",link:"store.html"},
+  {icon:"🌌",img:"",title:"TWK Universe",desc:"The command hub of everything I build — portals to all my websites, work and creations in one galaxy.",tags:["Hub","Portals","Galaxy"],btn:"Enter Universe",link:"index.html"},
+  {icon:"📞",img:"",title:"Call Bharat",desc:"Messaging, audio/video calling and screen sharing for India — mutual-follow privacy, public profiles, verified ticks.",tags:["Messaging","Calling","India"],btn:"Open App",link:"https://call-bharat.onrender.com"},
+  {icon:"🎂",img:"",title:"Forget Birthday",desc:"Never miss a birthday again — relationship-based wishes, beautiful cards and reminders before the day.",tags:["Reminder","Cards","Android"],btn:"Coming Soon",link:""},
+  {icon:"📈",img:"",title:"AI Trading Website",desc:"AI-powered trading community with messaging, scanners and tools for crypto, gold and options.",tags:["Trading","AI","Community"],btn:"Coming Soon",link:""},
+  {icon:"💼",img:"",title:"Kaushik Portfolio",desc:"Trader, cinematographer, photographer, editor and AI creator — my work, projects and story in one place.",tags:["Portfolio","Work","Story"],btn:"View Portfolio",link:"portfolio.html"},
+  {icon:"🎚️",img:"",title:"Volume Mixer",desc:"Per-app volume control with a floating glass panel — every app's sound, exactly where you want it.",tags:["Android","Audio","Utility"],btn:"In Design",link:""}
+ ],
+ contacts:[
+  {icon:"📞",label:"Call",sub:"+91 6296610276",link:"tel:+916296610276"},
+  {icon:"💬",label:"WhatsApp",sub:"Chat with Kaushik",link:"https://wa.me/916296610276?text=Hello%20Kaushik"},
+  {icon:"📸",label:"Instagram",sub:"@tradewith_kaushik",link:"https://instagram.com/tradewith_kaushik"},
+  {icon:"📷",label:"Instagram",sub:"@koushik.ks0",link:"https://instagram.com/koushik.ks0"},
+  {icon:"👍",label:"Facebook",sub:"Kaushik Sikdar",link:"https://facebook.com/"},
+  {icon:"📍",label:"Location",sub:"Paikpara, Basirhat",link:"https://www.google.com/maps/search/?api=1&query=Paikpara,+Basirhat,+West+Bengal"}
+ ]
+};
+const LS="wok-data-v2";
+let DATA=load();
+function load(){try{const o=window.__WOK_OVERRIDES__||JSON.parse(localStorage.getItem(LS)||"null");if(o&&o.sections)return o}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_DATA))}
+function save(){try{localStorage.setItem(LS,JSON.stringify(DATA))}catch(e){toast("Storage full — download the website to keep edits")}}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function save(){try{localStorage.setItem("wok-data",JSON.stringify(DATA));toast("✓ Saved in this browser")}catch(e){toast("Save failed: storage full")}}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+const pad=n=>String(n+1).padStart(2,"0");
+
 function render(){
- const total=String(DATA.sections.length).padStart(2,"0");
- let h=`<section class="hero" id="s0"><div class="panel"><div class="kicker" data-edit="heroKicker">${esc(DATA.heroKicker)}</div>
- <h1><span class="red" data-edit="heroTitle1">${esc(DATA.heroTitle1)}</span><br><span class="blue" data-edit="heroTitle2">${esc(DATA.heroTitle2)}</span></h1>
- <p class="lead" data-edit="heroLead">${esc(DATA.heroLead)}</p><div style="margin-top:28px"><a class="btn" href="#s1" data-edit="heroBtn">${esc(DATA.heroBtn)}</a></div>
- <div class="scrollHint">SCROLL TO EXPLORE ↓</div></div></section>`;
+ const total=DATA.sections.length;
+ let h=`<section class="hero" data-nav="Home">
+   <div class="kicker" data-edit="kicker">${esc(DATA.kicker)}</div>
+   <h1><span class="l1" data-edit="title1">${esc(DATA.title1)}</span><span class="l2" data-edit="title2">${esc(DATA.title2)}</span></h1>
+   <p class="sub" data-edit="subtitle">${esc(DATA.subtitle)}</p>
+   <a class="btn" href="#s0" data-edit="enterText">${esc(DATA.enterText)}</a>
+   <div class="hint">Scroll to explore ↓</div></section>`;
  DATA.sections.forEach((s,i)=>{
-  h+=`<section id="s${i+1}"><div class="panel"><div class="counter">${String(i+1).padStart(2,"0")} <span>/ ${total}</span></div>
-  <div class="icon" style="margin-top:18px">${s.img?`<img src="${s.img}" alt="">`:esc(s.icon||"✦")}</div>
-  <h2 data-edit="sec:${i}:title">${esc(s.title)}</h2><p class="lead" data-edit="sec:${i}:desc">${esc(s.desc)}</p>
-  <div class="tags">${(s.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-  ${s.link?`<a class="btn" href="${esc(s.link)}" ${s.link.startsWith("http")?'target="_blank" rel="noopener"':""}>${esc(s.btn||"Enter →")}</a>`:`<button class="btn" data-soon="${esc(s.title)}">${esc(s.btn||"Coming Soon")}</button>`}
-  <button class="btn ghost editSec" data-editsec="${i}">✏️ Edit Section</button></div></section>`});
- h+=`<section id="contact"><div class="contactWrap"><div class="kicker">Final Signal</div><h2 data-edit="contactTitle">${esc(DATA.contactTitle)}</h2><p class="lead" data-edit="contactLead">${esc(DATA.contactLead)}</p><div id="chips"></div></div></section>`;
+  h+=`<section id="s${i}" class="${i%2?"alt":""}" data-nav="${esc(s.title)}"><div class="panel">
+   <div class="count"><b>${pad(i)}</b> / ${String(total).padStart(2,"0")}</div>
+   <div class="tile">${s.img?`<img src="${s.img}" alt="">`:esc(s.icon||"✦")}</div>
+   <h2 data-edit="sections.${i}.title">${esc(s.title)}</h2>
+   <p class="desc" data-edit="sections.${i}.desc">${esc(s.desc)}</p>
+   <div class="tags">${(s.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+   <a class="btn enter" href="${esc(s.link||"#")}" data-i="${i}" ${/^https?:/.test(s.link||"")?'target="_blank" rel="noopener"':""}>${esc(s.btn||"Enter")}</a>
+   <div class="sec-tools"><button data-act="edit" data-i="${i}">✏️ Edit Section</button><button data-act="up" data-i="${i}">↑ Move</button><button data-act="del" data-i="${i}">🗑 Delete</button></div>
+  </div></section>`});
+ const pos=[[4,6],[58,2],[24,30],[70,36],[8,58],[52,64]];
+ h+=`<section class="contact" data-nav="Contact"><div class="kicker">Transmission</div>
+  <h2 data-edit="contactTitle">${esc(DATA.contactTitle||"CONTACT THE WORLD")}</h2>
+  <p class="sub">Catch a floating signal — hover to hold it, click to connect.</p>
+  <div class="flow">${DATA.contacts.map((c,i)=>{const p=pos[i%pos.length];
+   return `<a class="chip" href="${esc(c.link)}" ${/^https?:/.test(c.link)?'target="_blank" rel="noopener"':""} style="left:${p[0]}%;top:${p[1]}%;--dx:${(i%2? -1:1)*(50+i*14)}px;--dy:${(i%3-1)*46}px;--dur:${11+i*2.3}s"><span class="ic">${esc(c.icon)}</span><span>${esc(c.label)}<small>${esc(c.sub)}</small></span></a>`}).join("")}
+  </div></section>`;
  $("#app").innerHTML=h;
- const chips=$("#chips"),pos=[[2,34],[38,26],[68,36],[10,62],[46,58],[72,66],[28,80],[60,84]];
- DATA.contacts.forEach((c,i)=>{const a=document.createElement("a");a.className="chip";a.href=c.href;if(c.href.startsWith("http")){a.target="_blank";a.rel="noopener"}
-  const p=pos[i%pos.length];a.style.left=p[0]+"%";a.style.top=p[1]+"%";
-  const r=()=>Math.round((Math.random()*2-1)*90);
-  a.style.setProperty("--x1",r()+"px");a.style.setProperty("--y1",r()+"px");a.style.setProperty("--x2",r()+"px");a.style.setProperty("--y2",r()+"px");a.style.setProperty("--x3",r()+"px");a.style.setProperty("--y3",r()+"px");
-  a.style.setProperty("--dur",(5+Math.random()*5)+"s");
-  a.innerHTML=`<span style="font-size:26px">${esc(c.icon)}</span><span>${esc(c.label)}<small>${esc(c.sub)}</small></span>`;chips.appendChild(a)});
- $("#progress").innerHTML=[...document.querySelectorAll("section")].map((s,i)=>`<a href="#${s.id}" aria-label="Section ${i+1}"></a>`).join("");
- observe();bindEdits();
- document.querySelectorAll("[data-soon]").forEach(b=>b.onclick=()=>{if(document.body.classList.contains("admin"))return;toast(b.dataset.soon+" — coming soon. Stay tuned!")});
- document.querySelectorAll("[data-editsec]").forEach(b=>b.onclick=()=>openSectionForm(+b.dataset.editsec));
+ document.querySelector('[data-edit="location"]').textContent=DATA.location;
+ document.querySelector('[data-edit="footer"]').textContent=DATA.footer;
+ // progress dots
+ const secs=[...document.querySelectorAll("main section")];
+ $("#progress").innerHTML=secs.map((s,i)=>`<button aria-label="${esc(s.dataset.nav||i)}" data-go="${i}"></button>`).join("");
+ document.querySelectorAll("#progress button").forEach(b=>b.onclick=()=>secs[+b.dataset.go].scrollIntoView({behavior:"smooth"}));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+   const idx=secs.indexOf(e.target);document.querySelectorAll("#progress button").forEach((b,j)=>b.classList.toggle("on",j===idx))}}),{threshold:.45});
+ secs.forEach(s=>io.observe(s));
+ document.querySelectorAll(".enter").forEach(a=>a.addEventListener("click",e=>{
+   if(document.body.classList.contains("admin")){e.preventDefault();return}
+   const s=DATA.sections[+a.dataset.i];if(!s.link){e.preventDefault();toast(s.title+" — coming soon. Link can be added in Admin Edit.")}}));
+ document.querySelectorAll(".sec-tools button").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.i;
+   if(b.dataset.act==="edit")sectionForm(i);
+   if(b.dataset.act==="del"){if(confirm("Delete this section?")){DATA.sections.splice(i,1);save();render();toast("Section deleted")}}
+   if(b.dataset.act==="up"&&i>0){[DATA.sections[i-1],DATA.sections[i]]=[DATA.sections[i],DATA.sections[i-1]];save();render();toast("Moved up")}});
+ bindInline();
 }
-function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
- const idx=[...document.querySelectorAll("section")].indexOf(e.target);
- document.querySelectorAll("#progress a").forEach((a,i)=>a.classList.toggle("on",i===idx))}}),{threshold:.45});
- document.querySelectorAll("section").forEach(s=>io.observe(s))}
-/* ===== Admin (client-side password: demo-level only) ===== */
-let admin=false,formCtx=null;
-function bindEdits(){document.querySelectorAll("[data-edit]").forEach(el=>{el.onclick=e=>{if(!admin)return;e.preventDefault();el.contentEditable=true;el.focus()};
- el.onblur=()=>{if(!admin)return;el.contentEditable=false;const k=el.dataset.edit,v=el.innerText.trim();
-  if(k.startsWith("sec:")){const p=k.split(":");DATA.sections[+p[1]][p[2]]=v}else DATA[k]=v;save()}})}
-$("#adminBtn").onclick=()=>{if(admin){exitAdmin();return}$("#passModal").classList.add("open");setTimeout(()=>$("#passInput").focus(),50)};
-function exitAdmin(){admin=false;document.body.classList.remove("admin");$("#adminBtn").textContent="✏️ Admin Edit";toast("Admin mode off")}
-$("#exitAdmin").onclick=exitAdmin;
-$("#passGo").onclick=checkPass;$("#passInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkPass()});
-function checkPass(){if($("#passInput").value==="OPENWORLD@2027"){admin=true;document.body.classList.add("admin");$("#adminBtn").textContent="✓ Admin ON";$("#passModal").classList.remove("open");$("#passInput").value="";$("#passErr").textContent="";document.querySelectorAll("section").forEach(s=>s.classList.add("in"));toast("Admin unlocked — click any text to edit")}else{$("#passErr").textContent="Wrong password. Access denied."}}
+function getPath(p){return p.split(".").reduce((o,k)=>o?.[k],DATA)}
+function setPath(p,v){const a=p.split("."),last=a.pop();a.reduce((o,k)=>o[k],DATA)[last]=v}
+function bindInline(){
+ if(!document.body.classList.contains("admin"))return;
+ document.querySelectorAll("[data-edit]").forEach(el=>{
+  el.contentEditable="true";el.spellcheck=false;
+  el.onblur=()=>{setPath(el.dataset.edit,el.textContent.trim());save();toast("✓ Saved")};
+  el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}};
+  el.onclick=e=>e.preventDefault();
+ });
+}
+/* ---------- Admin ---------- */
+const PASS="OPENWORLD@2027"; // demo-level client-side check only
+$("#adminBtn").onclick=()=>{
+ if(document.body.classList.contains("admin")){exitAdmin();return}
+ $("#passModal").classList.add("open");$("#passErr").textContent="";$("#passInput").value="";setTimeout(()=>$("#passInput").focus(),50)};
+function tryPass(){if($("#passInput").value===PASS){$("#passModal").classList.remove("open");
+  document.body.classList.add("admin");$("#adminBtn").textContent="✓ Admin ON";render();
+  toast("Admin Mode ON — click any text to edit")}else $("#passErr").textContent="Wrong password. Access denied."}
+$("#passGo").onclick=tryPass;
+$("#passInput").addEventListener("keydown",e=>{if(e.key==="Enter")tryPass()});
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
-function field(label,id,val,area){return `<label>${label}</label>${area?`<textarea id="${id}" rows="3">${esc(val)}</textarea>`:`<input id="${id}" value="${esc(val)}">`}`}
-function openSectionForm(i){formCtx={type:"section",i};const s=DATA.sections[i];$("#formTitle").textContent="EDIT SECTION";$("#formDelete").style.display="";
- $("#formFields").innerHTML=field("Title","f_title",s.title)+field("Description","f_desc",s.desc,1)+field("Tags (comma separated)","f_tags",(s.tags||[]).join(", "))+field("Link URL (blank = coming soon)","f_link",s.link)+field("Button text","f_btn",s.btn)+field("Logo emoji","f_icon",s.icon)+`<label>Logo image upload</label><input type="file" id="f_img" accept="image/*">`;
- $("#formModal").classList.add("open")}
-$("#addSec").onclick=()=>{DATA.sections.push({icon:"✦",img:"",title:"New Creation",desc:"Describe this creation here.",tags:["New"],link:"",btn:"Enter →"});save();render();document.querySelectorAll("section").forEach(s=>s.classList.add("in"));openSectionForm(DATA.sections.length-1)};
-$("#editContact").onclick=()=>{formCtx={type:"contact"};$("#formTitle").textContent="EDIT CONTACT LINKS";$("#formDelete").style.display="none";
- $("#formFields").innerHTML=DATA.contacts.map((c,i)=>field(c.label+" — label","c_label_"+i,c.label)+field(c.label+" — sub text","c_sub_"+i,c.sub)+field(c.label+" — link","c_href_"+i,c.href)).join("");
- $("#formModal").classList.add("open")};
-$("#formDelete").onclick=()=>{if(!formCtx||formCtx.type!=="section")return;if(!confirm("Delete this section?"))return;DATA.sections.splice(formCtx.i,1);save();render();document.querySelectorAll("section").forEach(s=>s.classList.add("in"));$("#formModal").classList.remove("open")};
-$("#formSave").onclick=async()=>{
- if(formCtx.type==="section"){const s=DATA.sections[formCtx.i];
-  s.title=$("#f_title").value;s.desc=$("#f_desc").value;s.tags=$("#f_tags").value.split(",").map(x=>x.trim()).filter(Boolean);
-  s.link=$("#f_link").value.trim();s.btn=$("#f_btn").value;s.icon=$("#f_icon").value;
-  const f=$("#f_img").files[0];if(f)s.img=await imgData(f);
- }else{DATA.contacts.forEach((c,i)=>{c.label=$("#c_label_"+i).value;c.sub=$("#c_sub_"+i).value;c.href=$("#c_href_"+i).value})}
- save();render();document.querySelectorAll("section").forEach(s=>s.classList.add("in"));$("#formModal").classList.remove("open");toast("✓ Saved")};
-function imgData(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const sc=Math.min(1,600/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.85))};img.src=URL.createObjectURL(file)})}
-$("#resetBtn").onclick=()=>{if(!confirm("Reset to original content?"))return;localStorage.removeItem("wok-data");DATA=JSON.parse(JSON.stringify(BAKED||DEFAULT_DATA));render();toast("Reset done")};
-$("#downloadBtn").onclick=()=>{const baked="<script>window.__WOK_OVERRIDES__="+JSON.stringify(DATA).replace(/</g,"\\u003c")+"<\/script>";
- let html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;html=html.replace("<script>",baked+"<script>");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="world-of-kaushik.html";a.click();toast("Final HTML downloaded — upload it to make edits permanent")};
-document.addEventListener("click",e=>{if(admin&&e.target.closest("a"))e.preventDefault()},true);
-setInterval(()=>{$("#clock").textContent=new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" IST"},1000);
-/* ===== Animated background: red/blue 3D blocks, circuits, cityscape ===== */
-const cv=$("#bg"),ctx=cv.getContext("2d");let W,H,blocks=[],stars=[],t=0;
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-function resize(){const d=Math.min(devicePixelRatio||1,1.5);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;
- blocks=Array.from({length:innerWidth<760?26:46},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:(30+Math.random()*130)*d,d:.25+Math.random()*.9,red:i%2===0,ph:Math.random()*6.28}));
- stars=Array.from({length:160},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,red:Math.random()<.5}))}
-addEventListener("resize",resize);resize();
-function draw(){t+=.008;const shift=(scrollY*.12)%H;
- ctx.fillStyle="#030409";ctx.fillRect(0,0,W,H);
- let g=ctx.createRadialGradient(W*.78,H*.22,0,W*.78,H*.22,W*.65);g.addColorStop(0,"rgba(255,42,60,.30)");g.addColorStop(.55,"rgba(124,10,40,.10)");g.addColorStop(1,"transparent");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- g=ctx.createRadialGradient(W*.16,H*.82,0,W*.16,H*.82,W*.65);g.addColorStop(0,"rgba(34,211,238,.28)");g.addColorStop(.55,"rgba(2,80,140,.10)");g.addColorStop(1,"transparent");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>{ctx.fillStyle=s.red?"rgba(253,164,175,.8)":"rgba(125,211,252,.8)";ctx.globalAlpha=.35+.35*Math.sin(t*3+s.x);ctx.fillRect(s.x,(s.y-shift*.25+H)%H,s.r,s.r)});ctx.globalAlpha=1;
- ctx.lineWidth=1;for(let i=0;i<14;i++){const y=((i*H/9)-shift*.6%H+H)%H;ctx.strokeStyle=i%2?"rgba(34,211,238,.20)":"rgba(255,42,60,.20)";
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W*.3,y);ctx.lineTo(W*.38,y+34);ctx.lineTo(W*.72,y+34);ctx.lineTo(W*.8,y);ctx.lineTo(W,y);ctx.stroke();
-  let px=(t*140*(i%2?1:-1)+i*W/7)%W;if(px<0)px+=W;ctx.fillStyle=i%2?"#22d3ee":"#ff2a3c";ctx.beginPath();ctx.arc(px,y,2.4,0,7);ctx.fill()}
- blocks.forEach(b=>{const y=((b.y-shift*b.d)%(H+b.s*2)+(H+b.s*2))%(H+b.s*2)-b.s;const x=b.x+Math.sin(t+b.ph)*18;const s=b.s,dep=s*.32;
-  const col=b.red?"255,42,60":"34,211,238";
-  ctx.fillStyle=`rgba(${col},.10)`;ctx.strokeStyle=`rgba(${col},.65)`;ctx.lineWidth=1.2;
-  ctx.beginPath();ctx.rect(x,y,s,s);ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dep,y-dep);ctx.lineTo(x+s+dep,y-dep);ctx.lineTo(x+s,y);ctx.closePath();ctx.fillStyle=`rgba(${col},.18)`;ctx.fill();ctx.stroke();
-  ctx.beginPath();ctx.moveTo(x+s,y);ctx.lineTo(x+s+dep,y-dep);ctx.lineTo(x+s+dep,y+s-dep);ctx.lineTo(x+s,y+s);ctx.closePath();ctx.fillStyle=`rgba(${col},.06)`;ctx.fill();ctx.stroke();
-  ctx.strokeStyle=`rgba(${col},.28)`;ctx.beginPath();ctx.moveTo(x+s/2,y);ctx.lineTo(x+s/2,y+s);ctx.moveTo(x,y+s/2);ctx.lineTo(x+s,y+s/2);ctx.stroke()});
- ctx.fillStyle="rgba(1,3,12,.88)";let x=0,i=0;while(x<W){const bw=44+((i*67)%70),bh=H*(.10+((i*37)%16)/100);ctx.fillRect(x,H-bh,bw,bh);
-  ctx.fillStyle=i%2?"rgba(34,211,238,.75)":"rgba(255,80,95,.75)";
-  for(let wy=H-bh+12;wy<H-14;wy+=17)for(let wx=x+8;wx<x+bw-8;wx+=15)if((Math.round(wx*wy)+i)%5<2)ctx.fillRect(wx,wy,4,6);
-  ctx.fillStyle="rgba(1,3,12,.88)";x+=bw+5;i++}
- if(!reduced&&!document.hidden)requestAnimationFrame(draw)}
-draw();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced)draw()});
+function exitAdmin(){document.body.classList.remove("admin");$("#adminBtn").textContent="✏️ Admin";render()}
+$("#doneBtn").onclick=exitAdmin;
+$("#addSec").onclick=()=>{DATA.sections.push({icon:"✦",img:"",title:"New Creation",desc:"Describe this creation here.",tags:["New"],btn:"Enter",link:""});save();render();sectionForm(DATA.sections.length-1)};
+$("#resetBtn").onclick=()=>{if(confirm("Reset to original content?")){localStorage.removeItem(LS);DATA=JSON.parse(JSON.stringify(DEFAULT_DATA));render();toast("Reset done")}};
+function openForm(html){$("#formBox").innerHTML=html;$("#formModal").classList.add("open")}
+function closeForm(){$("#formModal").classList.remove("open")}
+function downscale(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+ const c=document.createElement("canvas"),m=360,sc=Math.min(1,m/Math.max(im.width,im.height));
+ c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ cb(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(file)}
+function sectionForm(i){const s=DATA.sections[i];
+ openForm(`<h3>Edit Section ${pad(i)}</h3>
+ <label>Title</label><input id="f-title" value="${esc(s.title)}">
+ <label>Description</label><textarea id="f-desc" rows="3">${esc(s.desc)}</textarea>
+ <label>Tags (comma separated)</label><input id="f-tags" value="${esc((s.tags||[]).join(", "))}">
+ <label>Button text</label><input id="f-btn" value="${esc(s.btn)}">
+ <label>Link URL</label><input id="f-link" value="${esc(s.link)}" placeholder="store.html or https://...">
+ <label>Logo emoji</label><input id="f-icon" value="${esc(s.icon)}">
+ <label>Logo image upload</label><input type="file" id="f-img" accept="image/*">
+ <div class="row"><button class="btn" id="f-save">Save</button><button class="btn ghost" id="f-cancel">Cancel</button></div>`);
+ let img=s.img||"";
+ $("#f-img").onchange=e=>{if(e.target.files[0])downscale(e.target.files[0],d=>{img=d;toast("Logo ready — press Save")})};
+ $("#f-cancel").onclick=closeForm;
+ $("#f-save").onclick=()=>{Object.assign(s,{title:$("#f-title").value,desc:$("#f-desc").value,
+  tags:$("#f-tags").value.split(",").map(x=>x.trim()).filter(Boolean),btn:$("#f-btn").value,
+  link:$("#f-link").value.trim(),icon:$("#f-icon").value,img});save();closeForm();render();toast("✓ Section saved")};
+}
+$("#editContact").onclick=()=>{
+ openForm(`<h3>Contact Links</h3>`+DATA.contacts.map((c,i)=>`
+  <label>Chip ${i+1} — icon / label / sub / link</label>
+  <div style="display:grid;grid-template-columns:52px 1fr 1fr;gap:6px">
+   <input id="c-icon-${i}" value="${esc(c.icon)}"><input id="c-label-${i}" value="${esc(c.label)}"><input id="c-sub-${i}" value="${esc(c.sub)}"></div>
+  <input id="c-link-${i}" value="${esc(c.link)}" style="margin-top:6px">`).join("")+
+  `<label>Location text (corner)</label><input id="c-loc" value="${esc(DATA.location)}">
+   <div class="row"><button class="btn" id="c-save">Save</button><button class="btn ghost" id="c-cancel">Cancel</button></div>`);
+ $("#c-cancel").onclick=closeForm;
+ $("#c-save").onclick=()=>{DATA.contacts.forEach((c,i)=>Object.assign(c,{icon:$("#c-icon-"+i).value,
+  label:$("#c-label-"+i).value,sub:$("#c-sub-"+i).value,link:$("#c-link-"+i).value.trim()}));
+  DATA.location=$("#c-loc").value;save();closeForm();render();toast("✓ Contact saved")};
+};
+$("#dlBtn").onclick=()=>{
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector("body").classList.remove("admin");
+ clone.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
+ const bake=document.createElement("script");
+ bake.textContent="window.__WOK_OVERRIDES__="+JSON.stringify(DATA).replace(/</g,"\\u003c")+";";
+ clone.querySelector("head").appendChild(bake);
+ const blob=new Blob(["<!DOCTYPE html>\n"+clone.outerHTML],{type:"text/html"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="world-of-kaushik.html";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ toast("Downloaded — re-upload this file to make edits live for everyone")};
+/* clock IST */
+function clock(){const t=new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true});
+ const d=new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short"});
+ $("#clock").textContent=d+" · "+t.toUpperCase()}
+clock();setInterval(clock,20000);
 render();
-</script></body></html>
+
+/* ============================================================
+   SCROLL-DRIVEN BACKGROUND SCENE (qu.ai-style feel)
+   Fixed canvas: isometric glowing block-city (red/blue), circuit
+   traces with travelling pulses, particles, cityscape silhouette.
+   Scroll progress (lerped) drives camera pan/zoom, block-height
+   wave phase, and red<->blue balance per section.
+   ============================================================ */
+const cv=$("#bg"),ctx=cv.getContext("2d");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,DPR,mobile,blocks=[],stars=[],traces=[],buildings=[];
+let scrollP=0,scrollTarget=0,mx=0,my=0,tmx=0,tmy=0,running=true;
+function resize(){DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;mobile=W<640;
+ cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);seed()}
+function seed(){
+ blocks=[];const cols=mobile?9:15,rows=mobile?7:10;
+ for(let x=0;x<cols;x++)for(let y=0;y<rows;y++)
+  blocks.push({x,y,h:.25+Math.random()*.9,ph:Math.random()*6.28,red:(x+y)%2===0});
+ stars=Array.from({length:mobile?70:140},()=>({x:Math.random(),y:Math.random()*.75,r:Math.random()*1.3+.3,tw:Math.random()*6.28}));
+ traces=Array.from({length:mobile?7:13},(_,i)=>({y:.08+Math.random()*.8,x:Math.random(),sp:.05+Math.random()*.12,red:i%2===0,off:Math.random()}));
+ buildings=[];let bx=0;while(bx<1.05){const bw=.03+Math.random()*.05;buildings.push({x:bx,w:bw,h:.08+Math.random()*.22,seed:Math.random()*99});bx+=bw+.004}
+}
+addEventListener("resize",resize);resize();
+addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;
+ scrollTarget=max>0?scrollY/max:0},{passive:true});
+addEventListener("mousemove",e=>{tmx=(e.clientX/W-.5)*2;tmy=(e.clientY/H-.5)*2});
+document.addEventListener("visibilitychange",()=>{running=!document.hidden;if(running)requestAnimationFrame(frame)});
+function iso(x,y,z,s,ox,oy){return[ox+(x-y)*s*.866,oy+(x+y)*s*.5-z*s]}
+function drawBlock(b,s,ox,oy,hgt,redGlow,blueGlow,t){
+ const[x,y]=[b.x,b.y],z=hgt;
+ const top=[iso(x,y,z,s,ox,oy),iso(x+1,y,z,s,ox,oy),iso(x+1,y+1,z,s,ox,oy),iso(x,y+1,z,s,ox,oy)];
+ const bl=iso(x,y+1,0,s,ox,oy),br=iso(x+1,y+1,0,s,ox,oy),tr=iso(x+1,y,0,s,ox,oy);
+ const base=b.red?`255,42,60`:`0,207,255`,glow=b.red?redGlow:blueGlow;
+ const poly=(pts,fill)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+ poly([top[3],top[2],br,bl],`rgba(${base},${.10+glow*.13})`);          // left face
+ poly([top[2],top[1],tr,br],`rgba(${base},${.05+glow*.08})`);          // right face
+ poly(top,`rgba(${base},${.16+glow*.22})`);                             // top face
+ ctx.strokeStyle=`rgba(${base},${.35+glow*.55})`;ctx.lineWidth=1;
+ ctx.beginPath();top.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke();
+ // glowing beacon on tall blocks
+ if(z>1.05){const c=iso(x+.5,y+.5,z,s,ox,oy);ctx.beginPath();
+  ctx.arc(c[0],c[1]-3,1.8+Math.sin(t*2+b.ph)*.7,0,6.29);
+  ctx.fillStyle=`rgba(${base},${.55+glow*.45})`;ctx.fill()}
+}
+function frame(now){
+ if(!running)return;
+ const t=now/1000;
+ scrollP+=(scrollTarget-scrollP)*.055;                 // lerped scroll = camera feel
+ mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;
+ const sec=scrollP*8;                                   // ~section index float
+ const redGlow=.55+.45*Math.cos(sec*Math.PI);           // red<->blue balance swaps per section
+ const blueGlow=1.1-redGlow;
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,"#070313");bg.addColorStop(.5,"#04060f");bg.addColorStop(1,"#02101d");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // stars drift with scroll (parallax layer 1)
+ stars.forEach(st=>{const y=((st.y-scrollP*.25)%1+1)%1*H;
+  ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t+st.tw));
+  ctx.fillStyle=st.tw>3?"#ffd9d4":"#cfefff";ctx.fillRect(st.x*W-mx*8,y,st.r,st.r)});
+ ctx.globalAlpha=1;
+ // circuit traces with travelling pulses (parallax layer 2)
+ traces.forEach(tr=>{const y=tr.y*H-scrollP*H*.12+Math.sin(t*.4+tr.off*9)*4;
+  ctx.strokeStyle=tr.red?"rgba(255,42,60,.16)":"rgba(0,207,255,.16)";ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(-20,y);ctx.lineTo(W*.35,y);ctx.lineTo(W*.35+40,y+26);ctx.lineTo(W+20,y+26);ctx.stroke();
+  const px=((t*tr.sp+tr.off)%1.2-.1)*W,py=px<W*.35?y:(px<W*.35+40?y+(px-W*.35)/40*26:y+26);
+  ctx.beginPath();ctx.arc(px,py,2.2,0,6.29);
+  ctx.fillStyle=tr.red?"rgba(255,90,60,.95)":"rgba(0,207,255,.95)";
+  ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0});
+ // isometric block city — camera pans/zooms with scroll
+ const cols=mobile?9:15;
+ const s=(W/(cols*1.55))*(1+scrollP*.22);               // zoom in as you scroll
+ const ox=W/2+(scrollP-.5)*W*.34-mx*22;                  // camera pan across the city
+ const oy=H*.30-scrollP*H*.10-my*12;
+ const sorted=[...blocks].sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+ sorted.forEach(b=>{
+  const wave=Math.sin(b.x*.55+b.y*.4+sec*1.9+b.ph)*.34; // scroll drives the height wave
+  drawBlock(b,s,ox,oy,Math.max(.12,b.h+wave),redGlow,blueGlow,t)});
+ // cityscape silhouette foreground (parallax layer 3, fastest)
+ const baseY=H+scrollP*30;
+ buildings.forEach(bd=>{const x=bd.x*W-mx*16,bw=bd.w*W,bh=bd.h*H;
+  ctx.fillStyle="rgba(3,5,14,.88)";ctx.fillRect(x,baseY-bh,bw,bh);
+  for(let wy=0;wy<Math.floor(bh/13);wy++)for(let wx=0;wx<Math.floor(bw/9);wx++){
+   const on=Math.sin(bd.seed+wx*7+wy*13+Math.floor(t*.7))>0.25;
+   if(on){ctx.fillStyle=(wx+wy)%2?"rgba(255,90,60,.75)":"rgba(0,207,255,.75)";
+    ctx.fillRect(x+3+wx*9,baseY-bh+5+wy*13,3,4)}}});
+ if(!reduced)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(reduced){scrollP=.15;requestAnimationFrame(frame)}
+</script>
+</body>
+</html>
